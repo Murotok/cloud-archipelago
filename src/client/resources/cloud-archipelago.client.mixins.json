@@ -3,7 +3,8 @@
 	"package": "de.murotok.cloudarchipelago.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ExampleClientMixin"
+		"AvatarRendererMixin",
+		"PlayerModelMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

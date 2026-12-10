@@ -18,6 +18,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlot;
 import de.murotok.cloudarchipelago.item.WindCompassItem;
+import de.murotok.cloudarchipelago.item.WindGliderItem;
+import de.murotok.cloudarchipelago.item.ZephyrArmorItem;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -69,16 +71,16 @@ public final class ModItems {
             new Item.Properties().hoe(ZephyrMaterials.TOOL, -2.0F, -1.0F));
 
     // ---------- Zephyr-Rüstung ----------
-    public static final Item ZEPHYR_HELMET = register("zephyr_helmet", Item::new,
+    public static final Item ZEPHYR_HELMET = register("zephyr_helmet", ZephyrArmorItem::new,
             new Item.Properties().humanoidArmor(ZephyrMaterials.ARMOR, ArmorType.HELMET)
                     .durability(ArmorType.HELMET.getDurability(ZephyrMaterials.ARMOR_BASE_DURABILITY)));
-    public static final Item ZEPHYR_CHESTPLATE = register("zephyr_chestplate", Item::new,
+    public static final Item ZEPHYR_CHESTPLATE = register("zephyr_chestplate", ZephyrArmorItem::new,
             new Item.Properties().humanoidArmor(ZephyrMaterials.ARMOR, ArmorType.CHESTPLATE)
                     .durability(ArmorType.CHESTPLATE.getDurability(ZephyrMaterials.ARMOR_BASE_DURABILITY)));
-    public static final Item ZEPHYR_LEGGINGS = register("zephyr_leggings", Item::new,
+    public static final Item ZEPHYR_LEGGINGS = register("zephyr_leggings", ZephyrArmorItem::new,
             new Item.Properties().humanoidArmor(ZephyrMaterials.ARMOR, ArmorType.LEGGINGS)
                     .durability(ArmorType.LEGGINGS.getDurability(ZephyrMaterials.ARMOR_BASE_DURABILITY)));
-    public static final Item ZEPHYR_BOOTS = register("zephyr_boots", Item::new,
+    public static final Item ZEPHYR_BOOTS = register("zephyr_boots", ZephyrArmorItem::new,
             new Item.Properties().humanoidArmor(ZephyrMaterials.ARMOR, ArmorType.BOOTS)
                     .durability(ArmorType.BOOTS.getDurability(ZephyrMaterials.ARMOR_BASE_DURABILITY)));
 
@@ -99,8 +101,8 @@ public final class ModItems {
                             .build())
                     .repairable(ZEPHYR_INGOT));
 
-    /** Windsegel: in der Hand halten und fallen, dann gleitet man. Für den Anfang, vor der Elytra. */
-    public static final Item WIND_GLIDER = register("wind_glider", Item::new,
+    /** Windsegel: per Rechtsklick öffnen, in der Hand halten und fallen, dann gleitet man. Für den Anfang, vor der Elytra. */
+    public static final Item WIND_GLIDER = register("wind_glider", WindGliderItem::new,
             new Item.Properties().durability(320).rarity(Rarity.UNCOMMON)
                     .repairable(Items.PHANTOM_MEMBRANE)
                     .component(DataComponents.LORE, hint("wind_glider")));

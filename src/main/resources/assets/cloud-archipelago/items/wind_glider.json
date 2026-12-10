@@ -1,6 +1,33 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "cloud-archipelago:item/wind_glider"
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "cloud-archipelago:glider_open",
+    "on_true": {
+      "type": "minecraft:select",
+      "property": "minecraft:display_context",
+      "cases": [
+        {
+          "when": [
+            "gui",
+            "ground",
+            "fixed",
+            "head",
+            "on_shelf"
+          ],
+          "model": {
+            "type": "minecraft:model",
+            "model": "cloud-archipelago:item/wind_glider"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:empty"
+      }
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "cloud-archipelago:item/wind_glider"
+    }
   }
 }

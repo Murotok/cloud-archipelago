@@ -126,7 +126,7 @@
   "item.cloud-archipelago.wind_tea": "Wind Tea",
   "item.cloud-archipelago.wind_tea.hint": "Slow Falling and Jump Boost (0:45)",
   "item.cloud-archipelago.wind_glider": "Wind Glider",
-  "item.cloud-archipelago.wind_glider.hint": "Hold while falling to glide. Sneak to fold it.",
+  "item.cloud-archipelago.wind_glider.hint": "Right-click to open or fold. Hold it open while falling to glide.",
   "block.cloud-archipelago.gust_pad": "Gust Pad",
   "item.cloud-archipelago.gust_pad.hint": "Launches whatever steps on it. Sneak to stay grounded.",
   "block.cloud-archipelago.cloud_block": "Cloud Block",

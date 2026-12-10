@@ -7,6 +7,7 @@ import de.murotok.cloudarchipelago.command.ModCommands;
 import de.murotok.cloudarchipelago.loot.ModLoot;
 import de.murotok.cloudarchipelago.registry.ArchipelagoBlocks;
 import de.murotok.cloudarchipelago.registry.ModBlocks;
+import de.murotok.cloudarchipelago.registry.ModComponents;
 import de.murotok.cloudarchipelago.registry.ModCreativeTab;
 import de.murotok.cloudarchipelago.registry.ModEntities;
 import de.murotok.cloudarchipelago.registry.ModItems;
@@ -25,6 +26,7 @@ public class CloudArchipelago implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModComponents.initialize();
 		ModItems.initialize();
 		ModBlocks.initialize();
 		ArchipelagoBlocks.initialize();
