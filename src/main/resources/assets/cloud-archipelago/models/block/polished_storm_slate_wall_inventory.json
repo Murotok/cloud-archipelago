@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "cloud-archipelago:block/polished_storm_slate"
+  }
+}

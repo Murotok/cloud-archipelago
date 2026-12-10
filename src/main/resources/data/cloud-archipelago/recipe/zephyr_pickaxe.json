@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "Z": "cloud-archipelago:zephyr_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "ZZZ",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "id": "cloud-archipelago:zephyr_pickaxe"
+  }
+}

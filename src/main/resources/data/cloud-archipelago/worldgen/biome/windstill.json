@@ -1,0 +1,76 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "modifier": "overlay",
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "type": "minecraft:sheep",
+              "count": 4,
+              "weight": 12
+            },
+            {
+              "type": "minecraft:chicken",
+              "count": 4,
+              "weight": 10
+            },
+            {
+              "type": "cloud-archipelago:sky_ray",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 10
+            }
+          ],
+          "monster": []
+        }
+      }
+    },
+    "minecraft:visual/sky_color": "#a6d6ff",
+    "minecraft:visual/fog_color": "#e4f3ff",
+    "minecraft:visual/cloud_color": "#f2ffffff"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#4fa3e8",
+    "grass_color": "#8ee07a",
+    "foliage_color": "#7fd06a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "cloud-archipelago:abyss_citadel",
+      "cloud-archipelago:lighthouse",
+      "cloud-archipelago:airship_wreck",
+      "cloud-archipelago:crashed_airship"
+    ],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_copper",
+      "cloud-archipelago:ore_zephyr",
+      "cloud-archipelago:ore_zephyr_underside"
+    ],
+    [],
+    [],
+    [
+      "minecraft:flower_plains",
+      "minecraft:patch_grass_plain",
+      "cloud-archipelago:windwood_trees_few"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "has_precipitation": true,
+  "temperature": 0.7
+}

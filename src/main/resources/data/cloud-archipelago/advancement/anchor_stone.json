@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "anchor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cloud-archipelago:anchor_stone"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:anchor_stone"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.anchor_stone.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.anchor_stone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "anchor"
+    ]
+  ],
+  "parent": "cloud-archipelago:zephyr_ore"
+}

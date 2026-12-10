@@ -1,0 +1,16 @@
+{
+  "type": "cloud-archipelago:sky_structure",
+  "name": "abyss_citadel",
+  "templates": [
+    "cloud-archipelago:abyss_citadel",
+    "cloud-archipelago:abyss_citadel_2",
+    "cloud-archipelago:abyss_citadel_3"
+  ],
+  "placement": "underside",
+  "spacing": 40,
+  "separation": 16,
+  "salt": 9218373,
+  "min_y": 20,
+  "max_y": 120,
+  "foundation": "cloud-archipelago:storm_slate_bricks"
+}

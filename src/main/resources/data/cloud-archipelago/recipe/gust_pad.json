@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "Z": "cloud-archipelago:zephyr_ingot",
+    "F": "cloud-archipelago:wind_feather",
+    "S": "cloud-archipelago:polished_nimbus_stone_slab"
+  },
+  "pattern": [
+    "FZF",
+    "SSS"
+  ],
+  "result": {
+    "id": "cloud-archipelago:gust_pad",
+    "count": 2
+  }
+}

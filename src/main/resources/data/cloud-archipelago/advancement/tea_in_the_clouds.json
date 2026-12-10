@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "drink": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "cloud-archipelago:wind_tea"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:wind_tea"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.tea_in_the_clouds.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.tea_in_the_clouds.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "drink"
+    ]
+  ],
+  "parent": "cloud-archipelago:enter_archipelago"
+}

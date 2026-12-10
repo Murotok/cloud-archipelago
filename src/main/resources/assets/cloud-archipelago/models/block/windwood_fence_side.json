@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "cloud-archipelago:block/windwood_planks"
+  }
+}

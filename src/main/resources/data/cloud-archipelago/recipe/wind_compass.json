@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:compass",
+    "cloud-archipelago:zephyr_ingot",
+    "cloud-archipelago:zephyr_ingot",
+    "cloud-archipelago:wind_feather"
+  ],
+  "result": {
+    "id": "cloud-archipelago:wind_compass"
+  }
+}

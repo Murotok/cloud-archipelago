@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cloud-archipelago:windwood_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "cloud-archipelago:windwood_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "cloud-archipelago:blocks/windwood_door"
+}

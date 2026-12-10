@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "has_feather=false": {
+      "model": "cloud-archipelago:block/updraft_altar"
+    },
+    "has_feather=true": {
+      "model": "cloud-archipelago:block/updraft_altar_active"
+    }
+  }
+}

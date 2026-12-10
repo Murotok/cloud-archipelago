@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:max",
+    "left": "cloud-archipelago:archipelago/large",
+    "right": {
+      "type": "minecraft:max",
+      "left": "cloud-archipelago:archipelago/medium",
+      "right": "cloud-archipelago:archipelago/small"
+    }
+  }
+}

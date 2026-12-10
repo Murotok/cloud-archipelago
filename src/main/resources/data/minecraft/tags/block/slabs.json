@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "cloud-archipelago:nimbus_stone_slab",
+    "cloud-archipelago:polished_nimbus_stone_slab",
+    "cloud-archipelago:nimbus_stone_brick_slab",
+    "cloud-archipelago:storm_slate_slab",
+    "cloud-archipelago:polished_storm_slate_slab",
+    "cloud-archipelago:storm_slate_brick_slab",
+    "cloud-archipelago:amber_limestone_slab",
+    "cloud-archipelago:polished_amber_limestone_slab",
+    "cloud-archipelago:amber_limestone_brick_slab"
+  ]
+}

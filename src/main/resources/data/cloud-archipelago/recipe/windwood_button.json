@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "cloud-archipelago:windwood_planks"
+  ],
+  "result": {
+    "id": "cloud-archipelago:windwood_button"
+  }
+}

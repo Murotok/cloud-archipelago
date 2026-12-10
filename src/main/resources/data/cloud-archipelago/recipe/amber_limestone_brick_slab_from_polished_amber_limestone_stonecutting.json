@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cloud-archipelago:polished_amber_limestone",
+  "result": {
+    "count": 2,
+    "id": "cloud-archipelago:amber_limestone_brick_slab"
+  }
+}

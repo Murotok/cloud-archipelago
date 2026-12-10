@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "cloud-archipelago:block/polished_amber_limestone",
+    "side": "cloud-archipelago:block/polished_amber_limestone",
+    "top": "cloud-archipelago:block/polished_amber_limestone"
+  }
+}

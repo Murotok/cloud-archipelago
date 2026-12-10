@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "cloud-archipelago",
+	"version": "${version}",
+	"name": "Cloud Archipelago",
+	"description": "High above an endless sea of clouds lies the Cloud Archipelago, a world of floating islands, forgotten lighthouses and restless winds. Catch a thermal and see how far it carries you.",
+	"authors": [
+		"Murotok"
+	],
+	"contact": {
+		"homepage": "https://github.com/Murotok/cloud-archipelago",
+		"sources": "https://github.com/Murotok/cloud-archipelago",
+		"issues": "https://github.com/Murotok/cloud-archipelago/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/cloud-archipelago/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"de.murotok.cloudarchipelago.CloudArchipelago"
+		],
+		"client": [
+			"de.murotok.cloudarchipelago.client.CloudArchipelagoClient"
+		]
+	},
+	"mixins": [
+		"cloud-archipelago.mixins.json",
+		{
+			"config": "cloud-archipelago.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*",
+		"geckolib": ">=5.6-alpha-1"
+	}
+}

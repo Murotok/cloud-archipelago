@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "has_anchor=false": {
+      "model": "cloud-archipelago:block/downdraft_altar"
+    },
+    "has_anchor=true": {
+      "model": "cloud-archipelago:block/downdraft_altar_active"
+    }
+  }
+}

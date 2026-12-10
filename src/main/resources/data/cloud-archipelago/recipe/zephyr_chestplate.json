@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "Z": "cloud-archipelago:zephyr_ingot"
+  },
+  "pattern": [
+    "Z Z",
+    "ZZZ",
+    "ZZZ"
+  ],
+  "result": {
+    "id": "cloud-archipelago:zephyr_chestplate"
+  }
+}

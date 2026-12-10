@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "cloud-archipelago:block/nimbus_stone",
+    "side": "cloud-archipelago:block/nimbus_stone",
+    "top": "cloud-archipelago:block/nimbus_stone"
+  }
+}

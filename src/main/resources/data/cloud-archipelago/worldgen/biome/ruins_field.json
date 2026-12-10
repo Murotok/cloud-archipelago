@@ -1,0 +1,97 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "modifier": "overlay",
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "creature": [
+            {
+              "type": "minecraft:sheep",
+              "count": 4,
+              "weight": 12
+            },
+            {
+              "type": "minecraft:chicken",
+              "count": 4,
+              "weight": 10
+            }
+          ],
+          "monster": [
+            {
+              "type": "minecraft:spider",
+              "count": 4,
+              "weight": 100
+            },
+            {
+              "type": "minecraft:zombie",
+              "count": 4,
+              "weight": 95
+            },
+            {
+              "type": "minecraft:skeleton",
+              "count": 4,
+              "weight": 100
+            },
+            {
+              "type": "minecraft:creeper",
+              "count": 4,
+              "weight": 100
+            },
+            {
+              "type": "minecraft:enderman",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 4
+              },
+              "weight": 10
+            }
+          ]
+        }
+      }
+    },
+    "minecraft:visual/sky_color": "#9bb8d8",
+    "minecraft:visual/fog_color": "#cfd9e3",
+    "minecraft:visual/cloud_color": "#f2ffffff"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#4fa3e8",
+    "grass_color": "#8fb07a",
+    "foliage_color": "#7ea36a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "cloud-archipelago:abyss_citadel",
+      "cloud-archipelago:lighthouse",
+      "cloud-archipelago:airship_wreck",
+      "cloud-archipelago:crashed_airship"
+    ],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_copper",
+      "cloud-archipelago:ore_zephyr",
+      "cloud-archipelago:ore_zephyr_underside"
+    ],
+    [],
+    [],
+    [
+      "cloud-archipelago:ruin_rubble",
+      "minecraft:forest_rock",
+      "minecraft:patch_grass_plain"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
+  ],
+  "has_precipitation": true,
+  "temperature": 0.7
+}

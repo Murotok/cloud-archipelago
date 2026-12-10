@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "cloud-archipelago:zephyr"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "cloud-archipelago:zephyr"
+      }
+    ]
+  }
+}

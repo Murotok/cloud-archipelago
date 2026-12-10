@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "minecraft:white_wool",
+    "F": "cloud-archipelago:wind_feather"
+  },
+  "pattern": [
+    "WWW",
+    "WFW",
+    "WWW"
+  ],
+  "result": {
+    "id": "cloud-archipelago:cloud_block",
+    "count": 8
+  }
+}

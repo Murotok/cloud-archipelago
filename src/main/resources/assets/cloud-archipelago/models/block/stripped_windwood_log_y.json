@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_uv_locked_y",
+  "textures": {
+    "end": "cloud-archipelago:block/stripped_windwood_log_top",
+    "side": "cloud-archipelago:block/stripped_windwood_log"
+  }
+}

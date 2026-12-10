@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "cloud-archipelago:archipelago"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:updraft_altar"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.enter_archipelago.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.enter_archipelago.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "entered"
+    ]
+  ],
+  "parent": "cloud-archipelago:root"
+}

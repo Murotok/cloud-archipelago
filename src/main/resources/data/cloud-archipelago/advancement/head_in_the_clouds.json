@@ -1,0 +1,297 @@
+{
+  "criteria": {
+    "calm_cloud_sea": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:calm_cloud_sea"
+            }
+          }
+        }
+      }
+    },
+    "gusty_ridge": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:gusty_ridge"
+            }
+          }
+        }
+      }
+    },
+    "gale_pocket": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:gale_pocket"
+            }
+          }
+        }
+      }
+    },
+    "windwood_grove": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:windwood_grove"
+            }
+          }
+        }
+      }
+    },
+    "amber_thermal_terraces": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:amber_thermal_terraces"
+            }
+          }
+        }
+      }
+    },
+    "blossom_meadow": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:blossom_meadow"
+            }
+          }
+        }
+      }
+    },
+    "mist_moor": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:mist_moor"
+            }
+          }
+        }
+      }
+    },
+    "crystal_cliffs": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:crystal_cliffs"
+            }
+          }
+        }
+      }
+    },
+    "windstill": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:windstill"
+            }
+          }
+        }
+      }
+    },
+    "ruins_field": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:ruins_field"
+            }
+          }
+        }
+      }
+    },
+    "stormy_crags": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:stormy_crags"
+            }
+          }
+        }
+      }
+    },
+    "frost_peaks": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:frost_peaks"
+            }
+          }
+        }
+      }
+    },
+    "sun_heights": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:sun_heights"
+            }
+          }
+        }
+      }
+    },
+    "cloud_veil": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:cloud_veil"
+            }
+          }
+        }
+      }
+    },
+    "shadow_reefs": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:shadow_reefs"
+            }
+          }
+        }
+      }
+    },
+    "zephyr_veins": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "cloud-archipelago:zephyr_veins"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.head_in_the_clouds.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.head_in_the_clouds.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "calm_cloud_sea"
+    ],
+    [
+      "gusty_ridge"
+    ],
+    [
+      "gale_pocket"
+    ],
+    [
+      "windwood_grove"
+    ],
+    [
+      "amber_thermal_terraces"
+    ],
+    [
+      "blossom_meadow"
+    ],
+    [
+      "mist_moor"
+    ],
+    [
+      "crystal_cliffs"
+    ],
+    [
+      "windstill"
+    ],
+    [
+      "ruins_field"
+    ],
+    [
+      "stormy_crags"
+    ],
+    [
+      "frost_peaks"
+    ],
+    [
+      "sun_heights"
+    ],
+    [
+      "cloud_veil"
+    ],
+    [
+      "shadow_reefs"
+    ],
+    [
+      "zephyr_veins"
+    ]
+  ],
+  "parent": "cloud-archipelago:enter_archipelago",
+  "rewards": {
+    "experience": 250
+  }
+}

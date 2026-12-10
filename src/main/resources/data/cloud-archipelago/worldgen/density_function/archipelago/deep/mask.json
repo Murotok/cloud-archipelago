@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "cloud-archipelago:island_deep",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "right": -0.32
+      },
+      "right": 1.8
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": "cloud-archipelago:archipelago/solidness",
+      "right": -0.8
+    }
+  }
+}

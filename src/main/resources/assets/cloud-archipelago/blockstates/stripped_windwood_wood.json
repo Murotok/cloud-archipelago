@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "cloud-archipelago:block/stripped_windwood_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "cloud-archipelago:block/stripped_windwood_wood"
+    },
+    "axis=z": {
+      "model": "cloud-archipelago:block/stripped_windwood_wood",
+      "x": 90
+    }
+  }
+}

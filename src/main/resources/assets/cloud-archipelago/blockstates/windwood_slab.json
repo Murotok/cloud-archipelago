@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cloud-archipelago:block/windwood_slab"
+    },
+    "type=double": {
+      "model": "cloud-archipelago:block/windwood_planks"
+    },
+    "type=top": {
+      "model": "cloud-archipelago:block/windwood_slab_top"
+    }
+  }
+}

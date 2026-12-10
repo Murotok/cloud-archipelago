@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "cloud-archipelago:block/amber_limestone_bricks",
+    "side": "cloud-archipelago:block/amber_limestone_bricks",
+    "top": "cloud-archipelago:block/amber_limestone_bricks"
+  }
+}

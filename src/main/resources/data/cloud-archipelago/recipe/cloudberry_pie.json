@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cloud-archipelago:cloudberries",
+    "cloud-archipelago:cloudberries",
+    "cloud-archipelago:cloudberries",
+    "minecraft:sugar",
+    "#minecraft:eggs",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "cloud-archipelago:cloudberry_pie"
+  }
+}

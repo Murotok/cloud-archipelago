@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cloud-archipelago:block/storm_slate_brick_slab"
+    },
+    "type=double": {
+      "model": "cloud-archipelago:block/storm_slate_bricks"
+    },
+    "type=top": {
+      "model": "cloud-archipelago:block/storm_slate_brick_slab_top"
+    }
+  }
+}

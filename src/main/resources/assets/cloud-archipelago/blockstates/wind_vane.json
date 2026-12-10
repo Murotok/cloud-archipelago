@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,wind=0": {
+      "model": "cloud-archipelago:block/wind_vane"
+    },
+    "facing=east,wind=1": {
+      "model": "cloud-archipelago:block/wind_vane"
+    },
+    "facing=east,wind=2": {
+      "model": "cloud-archipelago:block/wind_vane"
+    },
+    "facing=east,wind=3": {
+      "model": "cloud-archipelago:block/wind_vane"
+    },
+    "facing=south,wind=0": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 90
+    },
+    "facing=south,wind=1": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 90
+    },
+    "facing=south,wind=2": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 90
+    },
+    "facing=south,wind=3": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 90
+    },
+    "facing=west,wind=0": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 180
+    },
+    "facing=west,wind=1": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 180
+    },
+    "facing=west,wind=2": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 180
+    },
+    "facing=west,wind=3": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 180
+    },
+    "facing=north,wind=0": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 270
+    },
+    "facing=north,wind=1": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 270
+    },
+    "facing=north,wind=2": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 270
+    },
+    "facing=north,wind=3": {
+      "model": "cloud-archipelago:block/wind_vane",
+      "y": 270
+    }
+  }
+}

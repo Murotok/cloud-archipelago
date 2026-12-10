@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "cloud-archipelago:block/windwood_leaves"
+  }
+}

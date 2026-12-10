@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "F": "minecraft:feather"
+  },
+  "pattern": [
+    " F ",
+    "CCC",
+    " C "
+  ],
+  "result": {
+    "id": "cloud-archipelago:wind_vane"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "cloud-archipelago:block/storm_slate",
+    "side": "cloud-archipelago:block/storm_slate",
+    "top": "cloud-archipelago:block/storm_slate"
+  }
+}

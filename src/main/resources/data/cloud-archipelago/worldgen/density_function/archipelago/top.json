@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": "cloud-archipelago:archipelago/center",
+    "right": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": "cloud-archipelago:archipelago/mask",
+        "right": 12.0
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": "cloud-archipelago:archipelago/mountains",
+        "right": {
+          "type": "minecraft:mul",
+          "left": "cloud-archipelago:archipelago/solidness",
+          "right": {
+            "type": "minecraft:mul",
+            "left": "cloud-archipelago:archipelago/relief",
+            "right": 5.0
+          }
+        }
+      }
+    }
+  }
+}

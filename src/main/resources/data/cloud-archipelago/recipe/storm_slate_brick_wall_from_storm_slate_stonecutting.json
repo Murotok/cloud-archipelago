@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cloud-archipelago:storm_slate",
+  "result": {
+    "id": "cloud-archipelago:storm_slate_brick_wall"
+  }
+}

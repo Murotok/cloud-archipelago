@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "cloud-archipelago:windwood_leaves",
+    "cloud-archipelago:windwood_leaves",
+    "cloud-archipelago:cloudberries",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "cloud-archipelago:wind_tea"
+  }
+}

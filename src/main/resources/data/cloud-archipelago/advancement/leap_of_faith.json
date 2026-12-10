@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:wind_glider"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.leap_of_faith.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.leap_of_faith.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "cloud-archipelago:enter_archipelago"
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cloud-archipelago:block/nimbus_stone_slab"
+    },
+    "type=double": {
+      "model": "cloud-archipelago:block/nimbus_stone"
+    },
+    "type=top": {
+      "model": "cloud-archipelago:block/nimbus_stone_slab_top"
+    }
+  }
+}

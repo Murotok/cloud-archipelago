@@ -1,0 +1,169 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "cloud-archipelago:stormy_crags",
+          "cloud-archipelago:shadow_reefs",
+          "cloud-archipelago:zephyr_veins"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "cloud-archipelago:storm_slate"
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "cloud-archipelago:amber_thermal_terraces"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "cloud-archipelago:amber_limestone"
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "cloud-archipelago:crystal_cliffs"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:condition",
+        "if_true": "minecraft:on_floor",
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "minecraft:calcite"
+        }
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "cloud-archipelago:frost_peaks"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:on_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:snow_block"
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:under_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:packed_ice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "cloud-archipelago:mist_moor"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:on_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:moss_block"
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": "minecraft:under_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:dirt"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "cloud-archipelago:gale_pocket"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:condition",
+        "if_true": "minecraft:on_floor",
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "minecraft:gravel"
+        }
+      }
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:not",
+        "invert": {
+          "type": "minecraft:biome",
+          "biome_is": [
+            "cloud-archipelago:gusty_ridge",
+            "cloud-archipelago:gale_pocket",
+            "cloud-archipelago:crystal_cliffs",
+            "cloud-archipelago:frost_peaks",
+            "cloud-archipelago:mist_moor",
+            "cloud-archipelago:amber_thermal_terraces",
+            "cloud-archipelago:stormy_crags",
+            "cloud-archipelago:shadow_reefs",
+            "cloud-archipelago:zephyr_veins"
+          ]
+        }
+      },
+      "then_run": "minecraft:overworld/surface"
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:vertical_gradient",
+        "random_name": "cloud-archipelago:storm_slate",
+        "true_at_and_below": {
+          "absolute": 40
+        },
+        "false_at_and_above": {
+          "absolute": 56
+        }
+      },
+      "then_run": {
+        "type": "minecraft:block",
+        "result_state": "cloud-archipelago:storm_slate"
+      }
+    },
+    {
+      "type": "minecraft:block",
+      "result_state": "cloud-archipelago:nimbus_stone"
+    }
+  ]
+}

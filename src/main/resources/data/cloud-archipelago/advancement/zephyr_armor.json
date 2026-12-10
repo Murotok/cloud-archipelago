@@ -1,0 +1,44 @@
+{
+  "criteria": {
+    "armor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cloud-archipelago:zephyr_helmet"
+          },
+          {
+            "items": "cloud-archipelago:zephyr_chestplate"
+          },
+          {
+            "items": "cloud-archipelago:zephyr_leggings"
+          },
+          {
+            "items": "cloud-archipelago:zephyr_boots"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:zephyr_chestplate"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.zephyr_armor.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.zephyr_armor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "armor"
+    ]
+  ],
+  "parent": "cloud-archipelago:zephyr_ore"
+}

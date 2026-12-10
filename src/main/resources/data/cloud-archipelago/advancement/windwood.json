@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#cloud-archipelago:windwood_logs"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:windwood_log"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.windwood.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.windwood.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "log"
+    ]
+  ],
+  "parent": "cloud-archipelago:enter_archipelago"
+}

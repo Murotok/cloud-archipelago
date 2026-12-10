@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#cloud-archipelago:windwood_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "cloud-archipelago:windwood_planks"
+  }
+}

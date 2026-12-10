@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:block_interact",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "cloud-archipelago:cloudberries",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "cloud-archipelago:cloudberry_bush",
+            "state": {
+              "age": "3"
+            }
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "cloud-archipelago:cloudberries",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "cloud-archipelago:harvest/cloudberry_bush"
+}

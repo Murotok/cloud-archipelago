@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:max",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:noise",
+            "noise": "cloud-archipelago:island_high",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "right": -0.35
+        },
+        "right": 1.6
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "cloud-archipelago:island_high_small",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "right": -0.6
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": "cloud-archipelago:archipelago/bigness",
+      "right": -1.5
+    }
+  }
+}

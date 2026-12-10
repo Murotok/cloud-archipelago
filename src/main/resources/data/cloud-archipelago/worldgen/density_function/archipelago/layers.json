@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:max",
+  "left": "cloud-archipelago:archipelago/shape",
+  "right": {
+    "type": "minecraft:max",
+    "left": "cloud-archipelago:archipelago/high/shape",
+    "right": "cloud-archipelago:archipelago/deep/shape"
+  }
+}

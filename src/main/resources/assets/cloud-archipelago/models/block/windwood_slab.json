@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "cloud-archipelago:block/windwood_planks",
+    "side": "cloud-archipelago:block/windwood_planks",
+    "top": "cloud-archipelago:block/windwood_planks"
+  }
+}

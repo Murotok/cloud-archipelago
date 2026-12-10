@@ -1,0 +1,16 @@
+{
+  "type": "cloud-archipelago:sky_structure",
+  "name": "crashed_airship",
+  "templates": [
+    "cloud-archipelago:airship_wreck_crashed",
+    "cloud-archipelago:airship_wreck"
+  ],
+  "placement": "surface",
+  "spacing": 36,
+  "separation": 14,
+  "salt": 3317751,
+  "min_y": 60,
+  "max_y": 240,
+  "max_slope": 6,
+  "sink": 3
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": "minecraft:phantom_membrane",
+    "F": "cloud-archipelago:wind_feather",
+    "P": "cloud-archipelago:windwood_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "MMM",
+    "FPF",
+    " S "
+  ],
+  "result": {
+    "id": "cloud-archipelago:wind_glider"
+  }
+}

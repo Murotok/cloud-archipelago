@@ -1,0 +1,12 @@
+{
+  "feature": "cloud-archipelago:windwood",
+  "placement": [
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": "cloud-archipelago:windwood_sapling"
+      }
+    }
+  ]
+}

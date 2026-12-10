@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "cloud-archipelago:block/polished_nimbus_stone",
+    "side": "cloud-archipelago:block/polished_nimbus_stone",
+    "top": "cloud-archipelago:block/polished_nimbus_stone"
+  }
+}

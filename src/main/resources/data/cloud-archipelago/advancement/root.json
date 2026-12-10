@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "feather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cloud-archipelago:wind_feather"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:wind_feather"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.root.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "cloud-archipelago:block/nimbus_stone_bricks"
+  },
+  "requirements": [
+    [
+      "feather"
+    ]
+  ]
+}

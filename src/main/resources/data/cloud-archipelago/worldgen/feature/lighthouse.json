@@ -1,0 +1,17 @@
+{
+  "type": "cloud-archipelago:sky_structure",
+  "name": "lighthouse",
+  "templates": [
+    "cloud-archipelago:lighthouse",
+    "cloud-archipelago:lighthouse_2",
+    "cloud-archipelago:lighthouse_3"
+  ],
+  "placement": "edge",
+  "spacing": 28,
+  "separation": 10,
+  "salt": 5521007,
+  "min_y": 60,
+  "max_y": 240,
+  "max_slope": 3,
+  "foundation": "cloud-archipelago:nimbus_stone_bricks"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cloud-archipelago:polished_nimbus_stone",
+  "result": {
+    "id": "cloud-archipelago:nimbus_stone_brick_wall"
+  }
+}

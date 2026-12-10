@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "cloud-archipelago:wind_feather",
+  "base": "minecraft:elytra",
+  "addition": "cloud-archipelago:zephyr_ingot",
+  "result": {
+    "id": "cloud-archipelago:zephyr_elytra"
+  }
+}

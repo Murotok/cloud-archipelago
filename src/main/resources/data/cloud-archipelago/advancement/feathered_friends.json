@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "bred": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "child": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "cloud-archipelago:sky_ray"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:cloudberries"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.feathered_friends.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.feathered_friends.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "bred"
+    ]
+  ],
+  "parent": "cloud-archipelago:manta_watcher"
+}

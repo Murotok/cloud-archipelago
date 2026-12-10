@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Z": "cloud-archipelago:zephyr_ingot",
+    "I": "minecraft:iron_ingot",
+    "F": "minecraft:feather"
+  },
+  "pattern": [
+    "ZIZ",
+    "IFI",
+    "ZIZ"
+  ],
+  "result": {
+    "id": "cloud-archipelago:anchor_stone"
+  }
+}

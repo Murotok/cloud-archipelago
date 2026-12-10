@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:wind_feather"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.gone_with_the_wind.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.gone_with_the_wind.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "cloud-archipelago:manta_watcher"
+}

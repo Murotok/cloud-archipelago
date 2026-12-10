@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "zephyr_ingot",
+  "ingredient": "cloud-archipelago:raw_zephyr",
+  "result": {
+    "id": "cloud-archipelago:zephyr_ingot"
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "type": "cloud-archipelago:archipelago",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "cloud-archipelago:calm_cloud_sea",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:gusty_ridge",
+          "parameters": {
+            "temperature": -0.45,
+            "humidity": -0.45,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:gale_pocket",
+          "parameters": {
+            "temperature": 0.45,
+            "humidity": -0.5,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:windwood_grove",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.55,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:amber_thermal_terraces",
+          "parameters": {
+            "temperature": 0.6,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:blossom_meadow",
+          "parameters": {
+            "temperature": 0.45,
+            "humidity": 0.5,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:mist_moor",
+          "parameters": {
+            "temperature": -0.35,
+            "humidity": 0.6,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:crystal_cliffs",
+          "parameters": {
+            "temperature": -0.6,
+            "humidity": 0.1,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:windstill",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              2.0
+            ],
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              0.55,
+              2.0
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:ruins_field",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              2.0
+            ],
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -2.0,
+              -0.55
+            ],
+            "depth": [
+              -0.75,
+              0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:stormy_crags",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.2,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -2.0,
+              -0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:frost_peaks",
+          "parameters": {
+            "temperature": -0.5,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -2.0,
+              -0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:sun_heights",
+          "parameters": {
+            "temperature": 0.5,
+            "humidity": -0.2,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              -2.0,
+              -0.75
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:cloud_veil",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              0.75,
+              2.0
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:shadow_reefs",
+          "parameters": {
+            "temperature": -0.3,
+            "humidity": 0.4,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              0.75,
+              2.0
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "cloud-archipelago:zephyr_veins",
+          "parameters": {
+            "temperature": 0.4,
+            "humidity": -0.3,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": [
+              -0.55,
+              0.55
+            ],
+            "depth": [
+              0.75,
+              2.0
+            ],
+            "offset": 0.0
+          }
+        }
+      ]
+    },
+    "settings": "cloud-archipelago:archipelago"
+  }
+}

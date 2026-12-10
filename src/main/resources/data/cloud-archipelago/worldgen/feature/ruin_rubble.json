@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 9,
+  "targets": [
+    {
+      "state": "minecraft:mossy_cobblestone",
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:grass_block"
+      }
+    },
+    {
+      "state": "minecraft:cobblestone",
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:dirt"
+      }
+    }
+  ]
+}

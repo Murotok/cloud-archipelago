@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "raw": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cloud-archipelago:raw_zephyr"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:raw_zephyr"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.zephyr_ore.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.zephyr_ore.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "raw"
+    ]
+  ],
+  "parent": "cloud-archipelago:enter_archipelago"
+}
