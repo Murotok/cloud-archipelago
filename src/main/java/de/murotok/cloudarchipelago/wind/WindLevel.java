@@ -5,17 +5,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
- * Windstärke an einer Stelle, in vier Stufen: 0 = still, 1 = leicht, 2 = kräftig, 3 = Sturm.
- * Wird von der Windfahne angezeigt und als Redstone-Signal ausgegeben.
+ * Wind strength at a position, in four levels: 0 = calm, 1 = light, 2 = strong, 3 = storm.
+ * Shown by the Wind Vane and output as a redstone signal.
  */
 public final class WindLevel {
 
     public static final int MAX = 3;
-    /** Ab dieser Höhe weht es in der Oberwelt eine Stufe stärker. */
+    /** From this height on, the wind in the Overworld blows one level stronger. */
     private static final int HIGH_ALTITUDE = 120;
 
     public static int at(Level level, BlockPos pos) {
-        // Unter einem Dach, in Höhlen oder im Nether weht kein Wind
+        // No wind under a roof, in caves or in the Nether
         if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) > pos.getY() + 1) {
             return 0;
         }
@@ -23,11 +23,11 @@ public final class WindLevel {
         if (level.dimension().equals(Thermals.ARCHIPELAGO)) {
             double strength = Thermals.biomeWindStrength(level, pos);
             int wind;
-            if (strength < 0.05) wind = 0;        // Windstille
-            else if (strength < 0.75) wind = 1;   // z. B. Blütenwiese, Nebelmoor
-            else if (strength < 1.2) wind = 2;    // z. B. Böiger Grat, Frostgipfel
-            else wind = 3;                        // Sturmtasche, Bernstein-Terrassen, Gewitterklippen
-            // Eine aktive Thermik in der Nähe gibt eine Stufe dazu
+            if (strength < 0.05) wind = 0;        // calm
+            else if (strength < 0.75) wind = 1;   // e.g. Blossom Meadow, Mist Moor
+            else if (strength < 1.2) wind = 2;    // e.g. Gusty Ridge, Frost Peaks
+            else wind = 3;                        // Gale Pocket, Amber Terraces, Stormy Crags
+            // An active thermal nearby adds one level
             if (wind > 0 && Thermals.liftAt(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5) > 0) wind++;
             return Math.min(MAX, wind);
         }

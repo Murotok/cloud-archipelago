@@ -8,14 +8,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
 /**
- * Prüft 2x pro Sekunde alle Spieler im Archipel:
- *  - Abgrund: Wer unter y = -32 fällt, bekommt Dunkelheit (Partikel kommen vom Client, siehe AbyssClient).
- *    Ganz unten (y = -128) tötet die normale Minecraft-Leere.
- *  - Fortschritte: "Riding the Wind" (mit Elytra in einer Thermik) und "Don't Look Down" (im Abgrund).
+ * Checks all players in the Archipelago twice per second:
+ *  - Abyss: whoever falls below y = -32 gets darkness (particles come from the client, see AbyssClient).
+ *    At the very bottom (y = -128) the normal Minecraft void kills you.
+ *  - Advancements: "Riding the Wind" (with an elytra in a thermal) and "Don't Look Down" (in the abyss).
  */
 public final class Abyss {
 
-    /** Ab dieser Höhe beginnt der Abgrund. */
+    /** The abyss starts at this height. */
     public static final int ABYSS_Y = -32;
 
     public static void initialize() {
@@ -23,13 +23,13 @@ public final class Abyss {
     }
 
     private static void tick(MinecraftServer server) {
-        if (server.getTickCount() % 10 != 0) return; // 2x pro Sekunde reicht
+        if (server.getTickCount() % 10 != 0) return; // twice per second is enough
 
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (!player.level().dimension().equals(Thermals.ARCHIPELAGO)) continue;
             if (player.isSpectator()) continue;
 
-            // Thermik mit der Elytra geritten?
+            // Rode a thermal with the elytra?
             if (player.isFallFlying()
                     && Thermals.liftAt(player.level(), player.getX(), player.getY(), player.getZ()) > 0) {
                 ModAdvancements.award(player, ModAdvancements.RIDE_THERMAL);
@@ -38,7 +38,7 @@ public final class Abyss {
             if (player.getY() >= ABYSS_Y || player.isCreative()) continue;
 
             ModAdvancements.award(player, ModAdvancements.DONT_LOOK_DOWN);
-            // Dunkelheit (pulsierend, ohne Partikel/Symbol), läuft nach dem Verlassen schnell aus
+            // Darkness (pulsing, without particles/icon), wears off quickly after leaving
             player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, true, false, false));
         }
     }

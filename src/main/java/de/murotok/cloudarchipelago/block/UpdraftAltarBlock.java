@@ -35,19 +35,19 @@ public class UpdraftAltarBlock extends Block {
 
     public static final BooleanProperty HAS_FEATHER = BooleanProperty.create("has_feather");
 
-    // Wie hoch der Aufwind reicht (in Blöcken über dem Altar)
+    // How high the updraft reaches (in blocks above the altar)
     private static final int UPDRAFT_HEIGHT = 48;
-    // Ab dieser Höhe über dem Altar geht's ins Archipel
+    // From this height above the altar you go to the Archipelago
     private static final int TELEPORT_HEIGHT = 40;
-    // Wie stark der Wind pro Tick nach oben drückt
+    // How strongly the wind pushes upwards per tick
     private static final double LIFT_PER_TICK = 0.25;
     private static final double MAX_RISE_SPEED = 1.5;
 
-    // Die Form des Altars: Bodenplatte + Säule + Deckplatte (in 1/16-Block-Einheiten)
+    // The altar's shape: base plate + column + top plate (in 1/16 block units)
     private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(1, 0, 1, 15, 2, 15),    // Bodenplatte
-            Block.box(3, 2, 3, 13, 12, 13),   // Säule
-            Block.box(1, 12, 1, 15, 16, 15)   // Deckplatte
+            Block.box(1, 0, 1, 15, 2, 15),    // base plate
+            Block.box(3, 2, 3, 13, 12, 13),   // column
+            Block.box(1, 12, 1, 15, 16, 15)   // top plate
     );
 
     public UpdraftAltarBlock(Properties properties) {
@@ -65,7 +65,7 @@ public class UpdraftAltarBlock extends Block {
         return SHAPE;
     }
 
-    // Rechtsklick MIT Item: Feder drauflegen
+    // Right-click WITH an item: place the feather
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand, BlockHitResult hit) {
@@ -80,12 +80,12 @@ public class UpdraftAltarBlock extends Block {
             stack.consume(1, player);
             level.setBlockAndUpdate(pos, state.setValue(HAS_FEATHER, true));
             level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.2F);
-            level.scheduleTick(pos, this, 1); // ersten "Weckruf" für nächsten Tick einplanen
+            level.scheduleTick(pos, this, 1); // schedule the first "wake-up call" for the next tick
         }
         return InteractionResult.SUCCESS;
     }
 
-    // Rechtsklick mit LEERER Hand: Feder wegnehmen
+    // Right-click with an EMPTY hand: take the feather
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                Player player, BlockHitResult hit) {
@@ -104,32 +104,32 @@ public class UpdraftAltarBlock extends Block {
         return InteractionResult.SUCCESS;
     }
 
-    // Der "Weckruf": läuft auf dem Server, solange die Feder drauf liegt
+    // The "wake-up call": runs on the server as long as the feather is on the altar
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.getValue(HAS_FEATHER)) {
-            return; // Feder weg -> kein neuer Weckruf -> Wind aus
+            return; // Feather gone -> no new wake-up call -> wind off
         }
 
         double cx = pos.getX() + 0.5;
         double cz = pos.getZ() + 0.5;
         double bottom = pos.getY() + 1.0;
 
-        // Suchbereich: so breit wie der Trichter oben
+        // Search area: as wide as the funnel at the top
         double maxR = WindVortex.radiusAt(UPDRAFT_HEIGHT) + 0.5;
         AABB area = new AABB(cx - maxR, bottom, cz - maxR, cx + maxR, bottom + UPDRAFT_HEIGHT, cz + maxR);
 
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, area)) {
             if (player.isSpectator()) continue;
 
-            // Ist der Spieler wirklich IM Trichter? (Radius hängt von der Höhe ab)
+            // Is the player really INSIDE the funnel? (the radius depends on the height)
             double h = player.getY() - bottom;
             double dx = player.getX() - cx;
             double dz = player.getZ() - cz;
             double dist = Math.sqrt(dx * dx + dz * dz);
             if (dist > WindVortex.radiusAt(h) + 0.5) continue;
 
-            // Kreativ-Fliegen ausschalten, damit der Wind auch dort wirkt
+            // Turn off creative flight so the wind also works there
             if (player.getAbilities().flying) {
                 player.getAbilities().flying = false;
                 player.onUpdateAbilities();
@@ -138,16 +138,16 @@ public class UpdraftAltarBlock extends Block {
             Vec3 motion = player.getDeltaMovement();
             double newY = Math.min(motion.y + LIFT_PER_TICK, MAX_RISE_SPEED);
 
-            // Mitkreisen: leicht seitlich schieben (tangential) und etwas zur Mitte ziehen
+            // Swirl along: push slightly sideways (tangentially) and pull a little towards the center
             double spinX = 0, spinZ = 0;
             if (dist > 0.1) {
                 spinX = (-dz / dist) * 0.12 - (dx / dist) * 0.04;
                 spinZ = (dx / dist) * 0.12 - (dz / dist) * 0.04;
             }
             player.setDeltaMovement(motion.x * 0.7 + spinX, newY, motion.z * 0.7 + spinZ);
-            // neue Geschwindigkeit direkt an den Client des Spielers schicken
+            // send the new velocity directly to the player's client
             player.connection.send(new ClientboundSetEntityMotionPacket(player.getId(), player.getDeltaMovement()));
-            player.resetFallDistance(); // kein Fallschaden durch den Wind
+            player.resetFallDistance(); // no fall damage from the wind
 
             boolean highEnough = h > TELEPORT_HEIGHT;
             boolean alreadyThere = level.dimension().equals(Thermals.ARCHIPELAGO);
@@ -157,7 +157,7 @@ public class UpdraftAltarBlock extends Block {
         }
 
         WindVortex.spawn(level, pos, UPDRAFT_HEIGHT);
-        level.scheduleTick(pos, this, 1); // nächsten Weckruf einplanen
+        level.scheduleTick(pos, this, 1); // schedule the next wake-up call
     }
 
     private static void sendToArchipelago(ServerLevel from, ServerPlayer player) {
@@ -169,11 +169,11 @@ public class UpdraftAltarBlock extends Block {
         Vec3 destination;
         int slowFallSeconds;
         if (island != null) {
-            // 30 Blöcke über der Insel ankommen und sanft draufschweben
+            // Arrive 30 blocks above the island and float down gently
             destination = new Vec3(island.getX() + 0.5, island.getY() + 30, island.getZ() + 0.5);
             slowFallSeconds = 20;
         } else {
-            // Keine Insel gefunden: hoch oben ankommen, mit viel Zeit zum Hinsteuern
+            // No island found: arrive high up, with plenty of time to steer
             destination = new Vec3(player.getBlockX() + 0.5, 200, player.getBlockZ() + 0.5);
             slowFallSeconds = 60;
         }
@@ -185,12 +185,12 @@ public class UpdraftAltarBlock extends Block {
         player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, slowFallSeconds * 20));
     }
 
-    // Sucht in Ringen um (x, z) nach einer Insel, alle 16 Blöcke, bis 64 Blöcke weit
+    // Searches in rings around (x, z) for an island, every 16 blocks, up to 64 blocks away
     private static BlockPos findIsland(ServerLevel level, int x, int z) {
         for (int r = 0; r <= 64; r += 16) {
             for (int dx = -r; dx <= r; dx += 16) {
                 for (int dz = -r; dz <= r; dz += 16) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue; // nur der Rand des Rings
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue; // only the edge of the ring
                     int height = DowndraftAltarBlock.topBlockY(level, x + dx, z + dz);
                     if (height > 10) {
                         return new BlockPos(x + dx, height, z + dz);

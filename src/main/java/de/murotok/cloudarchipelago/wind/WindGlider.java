@@ -7,12 +7,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Windsegel: Regeln, die Client (Flugphysik, Darstellung) und Server (Fallschaden, Haltbarkeit) gemeinsam nutzen.
- * Hält der Spieler ein GEÖFFNETES Segel in einer Hand und fällt, gleitet er langsam in Blickrichtung.
+ * Wind Glider: rules shared by the client (flight physics, rendering) and the server (fall damage, durability).
+ * If the player holds an OPEN glider in one hand and falls, they glide slowly in the direction they're looking.
  */
 public final class WindGlider {
 
-    /** In welcher Hand ist ein geöffnetes Segel? null = in keiner. Die Haupthand hat Vorrang. */
+    /** Which hand holds an open glider? null = neither. The main hand takes priority. */
     public static InteractionHand gliderHand(Player player) {
         if (isOpenGlider(player.getMainHandItem())) return InteractionHand.MAIN_HAND;
         if (isOpenGlider(player.getOffhandItem())) return InteractionHand.OFF_HAND;
@@ -23,12 +23,12 @@ public final class WindGlider {
         return stack.is(ModItems.WIND_GLIDER) && WindGliderItem.isOpen(stack);
     }
 
-    /** Hält der Spieler ein geöffnetes Segel (für Darstellung: Arme hoch, Schirm über dem Kopf)? */
+    /** Is the player holding an open glider (for rendering: arms up, canopy above the head)? */
     public static boolean holdsOpenGlider(Player player) {
         return gliderHand(player) != null;
     }
 
-    /** Darf der Spieler gerade mit dem Segel gleiten? (Beim Schleichen gleitet man nicht.) */
+    /** May the player glide right now? (You don't glide while sneaking.) */
     public static boolean canGlide(Player player) {
         return !player.onGround()
                 && !player.isFallFlying()

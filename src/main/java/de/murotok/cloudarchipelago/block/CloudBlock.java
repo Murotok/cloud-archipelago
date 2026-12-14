@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Wolkenblock: halb durchsichtig und weich. Man kann darauf stehen,
- * und egal aus welcher Höhe man fällt, die Wolke fängt einen ohne Schaden auf.
+ * Cloud Block: semi-transparent and soft. You can stand on it,
+ * and no matter how high you fall from, the cloud catches you without damage.
  */
 public class CloudBlock extends HalfTransparentBlock {
 
@@ -19,9 +19,9 @@ public class CloudBlock extends HalfTransparentBlock {
 
     @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
-        // Kein super-Aufruf: der würde Fallschaden machen
+        // No super call: that would deal fall damage
         if (level.isClientSide() && fallDistance > 3) {
-            // Ein Wolkenpuff beim Aufkommen, größer bei tieferem Fall
+            // A cloud puff on landing, bigger for a deeper fall
             int puffs = (int) Math.min(24, 4 + fallDistance);
             for (int i = 0; i < puffs; i++) {
                 level.addParticle(ParticleTypes.CLOUD,

@@ -31,21 +31,21 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Wolkenbeeren-Strauch: wächst wie ein Süßbeerenstrauch in vier Stufen,
- * sticht aber nicht. Rechtsklick ab Stufe 2 erntet die Beeren.
+ * Cloudberry bush: grows in four stages like a sweet berry bush,
+ * but doesn't prick. Right-clicking from stage 2 harvests the berries.
  */
 public class CloudberryBushBlock extends VegetationBlock implements BonemealableBlock {
 
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
-    /** Was beim Ernten herauskommt (data/cloud-archipelago/loot_table/harvest/cloudberry_bush.json). */
+    /** What comes out when harvesting (data/cloud-archipelago/loot_table/harvest/cloudberry_bush.json). */
     private static final ResourceKey<LootTable> HARVEST_LOOT =
             ResourceKey.create(Registries.LOOT_TABLE, CloudArchipelago.id("harvest/cloudberry_bush"));
 
-    /** Mindest-Helligkeit zum Wachsen (wie Süßbeeren). */
+    /** Minimum light level to grow (like sweet berries). */
     private static final int MIN_LIGHT = 9;
-    /** 1 zu so vielen Zufallsticks wächst er eine Stufe (Süßbeeren: 5). */
+    /** Grows one stage in 1 out of this many random ticks (sweet berries: 5). */
     private static final int GROWTH_CHANCE = 5;
 
     private static final VoxelShape SHAPE_SMALL = Block.box(3, 0, 3, 13, 8, 13);
@@ -84,7 +84,7 @@ public class CloudberryBushBlock extends VegetationBlock implements Bonemealable
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        // Knochenmehl auf einem fertigen Strauch: stattdessen ernten
+        // Bone meal on a fully grown bush: harvest instead
         boolean ripe = state.getValue(AGE) == MAX_AGE;
         if (!ripe && stack.is(Items.BONE_MEAL)) return InteractionResult.PASS;
         return super.useItemOn(stack, state, level, pos, player, hand, hit);

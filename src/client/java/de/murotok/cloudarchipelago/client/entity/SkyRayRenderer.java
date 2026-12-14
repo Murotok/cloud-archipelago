@@ -8,9 +8,9 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 /**
- * Zeichnet den Wolkenrochen mit GeckoLib. Die Dateien liegen unter
+ * Draws the Sky Ray with GeckoLib. The files are located at
  * assets/cloud-archipelago/geckolib/models/entity/sky_ray.geo.json,
- * assets/cloud-archipelago/geckolib/animations/entity/sky_ray.animation.json und
+ * assets/cloud-archipelago/geckolib/animations/entity/sky_ray.animation.json and
  * assets/cloud-archipelago/textures/entity/sky_ray.png.
  */
 public class SkyRayRenderer extends GeoEntityRenderer<SkyRay, LivingEntityRenderState> {

@@ -33,18 +33,18 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Das Gegenstück zum Aufwind-Altar: Liegt ein Ankerstein drauf, entsteht UNTER dem Altar
- * ein Fallwind-Trichter. Wer hineinspringt, wird nach unten gesogen und landet in der Oberwelt.
+ * The counterpart to the Updraft Altar: with an Anchor Stone on it, a downdraft funnel forms
+ * BELOW the altar. Whoever jumps in is sucked down and lands in the Overworld.
  */
 public class DowndraftAltarBlock extends Block {
 
     public static final BooleanProperty HAS_ANCHOR = BooleanProperty.create("has_anchor");
 
-    // Wie tief der Sog unter den Altar reicht
+    // How deep the suction reaches below the altar
     private static final int DOWNDRAFT_DEPTH = 48;
-    // Ab dieser Tiefe unter dem Altar geht's in die Oberwelt
+    // From this depth below the altar you go to the Overworld
     private static final int TELEPORT_DEPTH = 32;
-    // Wie stark der Sog pro Tick nach unten zieht
+    // How strongly the suction pulls downwards per tick
     private static final double PULL_PER_TICK = 0.2;
     private static final double MAX_FALL_SPEED = 2.0;
 
@@ -69,7 +69,7 @@ public class DowndraftAltarBlock extends Block {
         return SHAPE;
     }
 
-    // Rechtsklick MIT Item: Ankerstein drauflegen
+    // Right-click WITH an item: place the Anchor Stone
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand, BlockHitResult hit) {
@@ -89,7 +89,7 @@ public class DowndraftAltarBlock extends Block {
         return InteractionResult.SUCCESS;
     }
 
-    // Rechtsklick mit LEERER Hand: Ankerstein wegnehmen
+    // Right-click with an EMPTY hand: take the Anchor Stone
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                Player player, BlockHitResult hit) {
@@ -123,9 +123,9 @@ public class DowndraftAltarBlock extends Block {
 
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, area)) {
             if (player.isSpectator()) continue;
-            if (player.onGround()) continue; // Wer noch auf der Plattform steht, wird nicht gezogen
+            if (player.onGround()) continue; // Anyone still standing on the platform is not pulled
 
-            // Wie tief ist der Spieler unter dem Altar? Ist er im Trichter?
+            // How deep is the player below the altar? Are they inside the funnel?
             double depth = altarY - player.getY();
             double dx = player.getX() - cx;
             double dz = player.getZ() - cz;
@@ -140,7 +140,7 @@ public class DowndraftAltarBlock extends Block {
             Vec3 motion = player.getDeltaMovement();
             double newY = Math.max(motion.y - PULL_PER_TICK, -MAX_FALL_SPEED);
 
-            // Mitkreisen (andersherum als beim Aufwind) und leicht zur Mitte ziehen
+            // Swirl along (the opposite way to the updraft) and pull slightly towards the center
             double spinX = 0, spinZ = 0;
             if (dist > 0.1) {
                 spinX = (dz / dist) * 0.12 - (dx / dist) * 0.04;
@@ -166,10 +166,10 @@ public class DowndraftAltarBlock extends Block {
         int x = player.getBlockX();
         int z = player.getBlockZ();
 
-        // Den Chunk am Ziel erst laden/generieren, sonst kennt Minecraft die Bodenhöhe dort noch nicht
+        // Load/generate the target chunk first, otherwise Minecraft doesn't know the ground height there yet
         int surface = topBlockY(overworld, x, z);
 
-        // 40 Blöcke über dem Boden ankommen und sanft herabschweben ("durch die Wolken fallen")
+        // Arrive 40 blocks above the ground and float down gently ("falling through the clouds")
         Vec3 destination = new Vec3(x + 0.5, surface + 40, z + 0.5);
 
         player.teleport(new TeleportTransition(
@@ -180,7 +180,7 @@ public class DowndraftAltarBlock extends Block {
         ModAdvancements.award(player, ModAdvancements.HOMEWARD_BOUND);
     }
 
-    /** Höhe des obersten festen Blocks an (x, z). Lädt den Chunk dafür, falls nötig. */
+    /** Height of the topmost solid block at (x, z). Loads the chunk for that if needed. */
     public static int topBlockY(ServerLevel level, int x, int z) {
         return level.getChunk(x >> 4, z >> 4)
                 .getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x & 15, z & 15);

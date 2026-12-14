@@ -55,28 +55,28 @@ import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
 
 /**
- * Wolkenrochen: ein großer, friedlicher Rochen, der durch die Luft des Archipels gleitet,
- * in Thermiken kreist, Windfedern verliert und mit Wolkenbeeren gezüchtet wird.
- * Wie ein Eisengolem: Wer ihn angreift, wird verfolgt und mit Windstößen bekämpft.
+ * Sky Ray: a large, peaceful ray that glides through the air of the Archipelago,
+ * circles in thermals, sheds Wind Feathers and is bred with Cloudberries.
+ * Like an iron golem: whoever attacks it is chased and fought with gusts.
  */
 public class SkyRay extends Animal implements GeoEntity {
 
-    // ---- Werte ----
+    // ---- Values ----
     public static final double MAX_HEALTH = 20.0;
     public static final double FLYING_SPEED = 0.35;
-    /** Rückstoß des Windstoßes: so stark nach hinten und nach oben. */
+    /** Gust knockback: this strong backwards and upwards. */
     private static final double GUST_PUSH = 1.6;
     private static final double GUST_LIFT = 0.5;
-    /** Nur wer näher ist als das, bekommt den Windstoß ab (plus halbe Körperbreite). */
+    /** Only targets closer than this get hit by the gust (plus half the body width). */
     public static final double GUST_RANGE = 3.5;
-    /** Schaden des Windstoßes (4 = 2 Herzen). */
+    /** Gust damage (4 = 2 hearts). */
     public static final double GUST_DAMAGE = 4.0;
-    private static final int GUST_COOLDOWN = 40;       // 2 Sekunden
-    /** Alle 10 bis 20 Minuten verliert er von selbst eine Windfeder. */
+    private static final int GUST_COOLDOWN = 40;       // 2 seconds
+    /** Every 10 to 20 minutes it sheds a Wind Feather by itself. */
     private static final int MIN_FEATHER_TICKS = 12000;
     private static final int MAX_FEATHER_TICKS = 24000;
 
-    // ---- Animationen (Namen wie in sky_ray.animation.json) ----
+    // ---- Animations (names as in sky_ray.animation.json) ----
     private static final RawAnimation GLIDE = RawAnimation.begin().thenLoop("animation.sky_ray.glide");
     private static final RawAnimation FLAP = RawAnimation.begin().thenLoop("animation.sky_ray.flap");
     private static final RawAnimation SOAR = RawAnimation.begin().thenLoop("animation.sky_ray.soar");
@@ -88,7 +88,7 @@ public class SkyRay extends Animal implements GeoEntity {
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
-    // ---- Synchronisierte Zustände (für die Animationen auf dem Client) ----
+    // ---- Synced states (for the animations on the client) ----
     private static final EntityDataAccessor<Byte> DATA_FLAGS = SynchedEntityData.defineId(SkyRay.class, EntityDataSerializers.BYTE);
     private static final int FLAG_RESTING = 1;
     private static final int FLAG_SOARING = 2;
@@ -115,7 +115,7 @@ public class SkyRay extends Animal implements GeoEntity {
                 .add(Attributes.ATTACK_DAMAGE, GUST_DAMAGE);
     }
 
-    /** Spawnregel: nur unter freiem Himmel und nicht im Abgrund. */
+    /** Spawn rule: only under the open sky and not in the abyss. */
     public static boolean checkSkyRaySpawnRules(EntityType<SkyRay> type, LevelAccessor level, EntitySpawnReason reason,
                                                 BlockPos pos, RandomSource random) {
         if (pos.getY() <= Abyss.ABYSS_Y) return false;
@@ -144,11 +144,11 @@ public class SkyRay extends Animal implements GeoEntity {
 
     void setResting(boolean resting) {
         setFlag(FLAG_RESTING, resting);
-        // Beim Ausruhen fällt er sanft auf die Insel, sonst schwebt er
+        // While resting it gently falls onto the island, otherwise it floats
         this.setNoGravity(!resting);
     }
 
-    // ---------------------------------------------------------------- KI
+    // ---------------------------------------------------------------- AI
 
     @Override
     protected void registerGoals() {
@@ -160,7 +160,7 @@ public class SkyRay extends Animal implements GeoEntity {
         this.goalSelector.addGoal(6, new SkyRayGoals.RideThermalGoal(this));
         this.goalSelector.addGoal(7, new SkyRayGoals.WanderGlideGoal(this));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 10.0F));
-        // Wer ihn angreift, wird zum Ziel (wie beim Eisengolem)
+        // Whoever attacks it becomes the target (like an iron golem)
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
     }
 
@@ -174,7 +174,7 @@ public class SkyRay extends Animal implements GeoEntity {
 
     boolean canGust() { return gustCooldown == 0; }
 
-    // ---------------------------------------------------------------- Bewegung
+    // ---------------------------------------------------------------- Movement
 
     @Override
     public void travel(Vec3 input) {
@@ -182,7 +182,7 @@ public class SkyRay extends Animal implements GeoEntity {
             super.travel(input);
             return;
         }
-        // Gleiten: die Steuerung (GlideMoveControl) setzt die Geschwindigkeit direkt
+        // Gliding: the controller (GlideMoveControl) sets the velocity directly
         this.move(MoverType.SELF, this.getDeltaMovement());
         this.setDeltaMovement(this.getDeltaMovement().scale(0.96));
         this.calculateEntityAnimation(false);
@@ -190,7 +190,7 @@ public class SkyRay extends Animal implements GeoEntity {
 
     @Override
     protected void checkFallDamage(boolean onGround, BlockState state, BlockPos pos) {
-        // Kein Fallschaden
+        // No fall damage
     }
 
     @Override
@@ -205,7 +205,7 @@ public class SkyRay extends Animal implements GeoEntity {
         super.aiStep();
         if (this.level() instanceof ServerLevel serverLevel && this.isAlive()) {
             if (gustCooldown > 0) gustCooldown--;
-            // Fortschritt "Manta Watcher": Spieler in der Nähe haben einen Rochen gesehen
+            // Advancement "Manta Watcher": nearby players have seen a ray
             if (this.tickCount % 40 == 0) {
                 for (ServerPlayer player : serverLevel.players()) {
                     if (!player.isSpectator() && player.distanceToSqr(this) < 16 * 16) {
@@ -213,7 +213,7 @@ public class SkyRay extends Animal implements GeoEntity {
                     }
                 }
             }
-            // Windfeder abwerfen (wie das Huhn sein Ei)
+            // Drop a Wind Feather (like a chicken lays its egg)
             if (!this.isBaby() && --featherTime <= 0) {
                 this.spawnAtLocation(serverLevel, ModItems.WIND_FEATHER);
                 this.playSound(SoundEvents.PHANTOM_FLAP, 0.6F, 1.4F);
@@ -226,7 +226,7 @@ public class SkyRay extends Animal implements GeoEntity {
         return MIN_FEATHER_TICKS + random.nextInt(MAX_FEATHER_TICKS - MIN_FEATHER_TICKS + 1);
     }
 
-    // ---------------------------------------------------------------- Abwehr
+    // ---------------------------------------------------------------- Defense
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
@@ -238,7 +238,7 @@ public class SkyRay extends Animal implements GeoEntity {
         return hurt;
     }
 
-    /** Windstoß: schleudert das Ziel weg und macht etwas Schaden. */
+    /** Gust: blows the target away and deals some damage. */
     void gust(ServerLevel level, LivingEntity target) {
         gustCooldown = GUST_COOLDOWN;
         Vec3 away = target.position().subtract(this.position()).multiply(1, 0, 1);
@@ -250,7 +250,7 @@ public class SkyRay extends Animal implements GeoEntity {
         target.resetFallDistance();
 
         if (target instanceof ServerPlayer player) {
-            // Spieler steuern ihre Bewegung selbst: die neue Geschwindigkeit muss ihnen geschickt werden
+            // Players control their own movement: the new velocity has to be sent to them
             player.connection.send(new ClientboundSetEntityMotionPacket(player.getId(), player.getDeltaMovement()));
             ModAdvancements.award(player, ModAdvancements.GONE_WITH_THE_WIND);
         } else {
@@ -264,15 +264,15 @@ public class SkyRay extends Animal implements GeoEntity {
         level.sendParticles(ParticleTypes.GUST_EMITTER_SMALL, mid.x, mid.y + 0.5, mid.z, 1, 0, 0, 0, 0);
     }
 
-    // ---------------------------------------------------------------- Animationen (GeckoLib)
+    // ---------------------------------------------------------------- Animations (GeckoLib)
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        // Grundbewegung: gleiten, flattern, in der Thermik schweben, ausruhen
+        // Base movement: gliding, flapping, soaring in a thermal, resting
         controllers.add(new AnimationController<SkyRay>("movement", 8, SkyRay::movementState));
-        // In Kurven zur Seite kippen
+        // Bank to the side in turns
         controllers.add(new AnimationController<SkyRay>("bank", 6, SkyRay::bankState));
-        // Einmalige Aktionen, vom Server ausgelöst
+        // One-off actions, triggered by the server
         controllers.add(new AnimationController<SkyRay>("action", 2, test -> PlayState.STOP)
                 .triggerableAnim("gust", GUST)
                 .triggerableAnim("hurt", HURT));
@@ -300,7 +300,7 @@ public class SkyRay extends Animal implements GeoEntity {
         return geoCache;
     }
 
-    // ---------------------------------------------------------------- Zucht
+    // ---------------------------------------------------------------- Breeding
 
     @Override
     public boolean isFood(ItemStack stack) {
@@ -312,7 +312,7 @@ public class SkyRay extends Animal implements GeoEntity {
         return ModEntities.SKY_RAY.create(level, EntitySpawnReason.BREEDING);
     }
 
-    // ---------------------------------------------------------------- Speichern
+    // ---------------------------------------------------------------- Saving
 
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
@@ -328,7 +328,7 @@ public class SkyRay extends Animal implements GeoEntity {
         setResting(input.getBooleanOr("Resting", false));
     }
 
-    // ---------------------------------------------------------------- Geräusche
+    // ---------------------------------------------------------------- Sounds
 
     @Override
     protected SoundEvent getAmbientSound() { return SoundEvents.PHANTOM_FLAP; }
@@ -348,11 +348,11 @@ public class SkyRay extends Animal implements GeoEntity {
     @Override
     public float getVoicePitch() { return super.getVoicePitch() * 0.7F; }
 
-    // ---------------------------------------------------------------- Kleinkram
+    // ---------------------------------------------------------------- Misc
 
     public boolean isFlying() { return !this.onGround(); }
 
-    /** Für die Animation: wie stark er gerade in der Kurve liegt (-1 links bis 1 rechts). */
+    /** For the animation: how hard it is currently banking (-1 left to 1 right). */
     public float getBank() {
         return Math.clamp(Mth.wrapDegrees(this.getYRot() - this.yRotO) / 4.0F, -1.0F, 1.0F);
     }

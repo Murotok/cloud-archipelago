@@ -11,8 +11,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * Windsegel: Rechtsklick öffnet bzw. schließt es.
- * Geöffnet in der Hand und im Fall gleitet man (siehe WindGlider / GliderClient).
+ * Wind Glider: right-click opens or folds it.
+ * When it's open in your hand and you fall, you glide (see WindGlider / GliderClient).
  */
 public class WindGliderItem extends Item {
 

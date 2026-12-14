@@ -21,15 +21,15 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Windfahne: dreht sich mit dem Wind und zeigt, wie stark er gerade weht.
- * Ein Komparator dahinter gibt die Windstärke als Redstone-Signal aus (0, 5, 10 oder 15).
+ * Wind Vane: turns with the wind and shows how strongly it is blowing.
+ * A comparator behind it outputs the wind strength as a redstone signal (0, 5, 10 or 15).
  */
 public class WindVaneBlock extends Block {
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty WIND = IntegerProperty.create("wind", 0, WindLevel.MAX);
 
-    /** Alle so viele Ticks wird der Wind neu gemessen (zufällig dazwischen). */
+    /** The wind is measured again every this many ticks (randomly in between). */
     private static final int MIN_CHECK_TICKS = 40;
     private static final int MAX_CHECK_TICKS = 100;
 
@@ -66,14 +66,14 @@ public class WindVaneBlock extends Block {
         int wind = WindLevel.at(level, pos);
         Direction facing = state.getValue(FACING);
 
-        // Je stärker der Wind, desto öfter dreht die Fahne (bei Windstille gar nicht)
+        // The stronger the wind, the more often the vane turns (not at all when calm)
         if (wind > 0 && random.nextInt(8) < wind) {
             facing = random.nextBoolean() ? facing.getClockWise() : facing.getCounterClockWise();
         }
 
         BlockState newState = state.setValue(FACING, facing).setValue(WIND, wind);
         if (newState != state) {
-            level.setBlock(pos, newState, Block.UPDATE_ALL); // Komparatoren bekommen das Update mit
+            level.setBlock(pos, newState, Block.UPDATE_ALL); // Comparators receive the update too
         }
         scheduleCheck(level, pos, random);
     }
@@ -97,7 +97,7 @@ public class WindVaneBlock extends Block {
         int wind = state.getValue(WIND);
         if (wind == 0 || random.nextInt(4 - wind + 1) != 0) return;
 
-        // Luftzug, der in Pfeilrichtung von der Fahne wegweht
+        // Draft that blows away from the vane in the arrow's direction
         Direction facing = state.getValue(FACING);
         double speed = 0.04 * wind;
         level.addParticle(ParticleTypes.WHITE_ASH,

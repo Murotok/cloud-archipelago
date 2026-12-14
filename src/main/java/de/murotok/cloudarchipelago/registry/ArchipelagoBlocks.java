@@ -53,19 +53,19 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesP
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * Bauklötze des Archipels: drei Gesteinsarten, Thermalgestein und das Windholz.
+ * Building blocks of the Archipelago: three stone types, Thermal Stone and Windwood.
  *
- * Jede Gesteinsart hat 12 Blöcke (wie Tuff in Vanilla):
- *   Stein, Treppe, Stufe, Mauer
- *   polierter Stein, ... Treppe, ... Stufe, ... Mauer
- *   Ziegel, Ziegeltreppe, Ziegelstufe, Ziegelmauer
+ * Every stone type has 12 blocks (like tuff in vanilla):
+ *   stone, stairs, slab, wall
+ *   polished stone, ... stairs, ... slab, ... wall
+ *   bricks, brick stairs, brick slab, brick wall
  */
 public final class ArchipelagoBlocks {
 
-    /** Alles, was im Kreativ-Tab auftauchen soll (in Reihenfolge). */
+    /** Everything that should appear in the creative tab (in order). */
     public static final List<Block> CREATIVE_ORDER = new ArrayList<>();
 
-    // ---------------------------------------------------------------- Gestein
+    // ---------------------------------------------------------------- Stone
 
     public static final StoneFamily NIMBUS_STONE =
             new StoneFamily("nimbus_stone", Blocks.STONE, MapColor.SNOW);
@@ -74,22 +74,22 @@ public final class ArchipelagoBlocks {
     public static final StoneFamily AMBER_LIMESTONE =
             new StoneFamily("amber_limestone", Blocks.TUFF, MapColor.COLOR_ORANGE);
 
-    /** Leuchtendes Gestein; über ihm sollen später die Aufwinde entstehen. */
+    /** Glowing stone; updrafts rise above it. */
     public static final Block THERMAL_STONE = register("thermal_stone", ThermalStoneBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF)
                     .mapColor(MapColor.TERRACOTTA_ORANGE)
                     .lightLevel(state -> 7));
 
-    // ---------------------------------------------------------------- Windholz
+    // ---------------------------------------------------------------- Windwood
 
-    /** Baum-Bauplan aus data/cloud-archipelago/worldgen/feature/windwood.json */
+    /** Tree template from data/cloud-archipelago/worldgen/feature/windwood.json */
     public static final ResourceKey<Feature> WINDWOOD_TREE =
             ResourceKey.create(Registries.FEATURE, CloudArchipelago.id("windwood"));
 
     public static final TreeGrower WINDWOOD_GROWER = new TreeGrower(
-            WeightedList.of(WINDWOOD_TREE),   // normale Bäume
-            WeightedList.of(),                // 2x2-Riesenbäume (keine)
-            WeightedList.of(),                // Bäume mit Bienennest (keine)
+            WeightedList.of(WINDWOOD_TREE),   // normal trees
+            WeightedList.of(),                // 2x2 giant trees (none)
+            WeightedList.of(),                // trees with a bee nest (none)
             WINDWOOD_TREE);
 
     public static final Block WINDWOOD_LOG = register("windwood_log", RotatedPillarBlock::new,
@@ -126,7 +126,7 @@ public final class ArchipelagoBlocks {
             p -> new PressurePlateBlock(BlockSetType.CHERRY, p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_PRESSURE_PLATE).mapColor(MapColor.WOOL));
 
-    /** Mintgrüne Blätter, die selbst ihre Farbe haben (nicht vom Biom eingefärbt). */
+    /** Mint green leaves with their own color (not tinted by the biome). */
     public static final Block WINDWOOD_LEAVES = register("windwood_leaves",
             p -> new UntintedParticleLeavesBlock(0.02F,
                     ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFF8FE3CF),
@@ -139,11 +139,11 @@ public final class ArchipelagoBlocks {
             p -> new FlowerPotBlock(WINDWOOD_SAPLING, p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_CHERRY_SAPLING));
 
-    // ---------------------------------------------------------------- Pflanzen
+    // ---------------------------------------------------------------- Plants
 
-    /** Wolkenbeeren-Strauch (wächst in Blütenwiese, Windbaum-Hain und Nebelmoor). */
+    /** Cloudberry bush (grows in Blossom Meadow, Windwood Grove and Mist Moor). */
     public static final Block CLOUDBERRY_BUSH;
-    /** Die Beeren: essbar, und man pflanzt mit ihnen den Strauch. */
+    /** The berries: edible, and you plant the bush with them. */
     public static final Item CLOUDBERRIES;
     static {
         BlockItemId ids = BlockItemId.create(CloudArchipelago.id("cloudberry_bush"), CloudArchipelago.id("cloudberries"));
@@ -157,14 +157,14 @@ public final class ArchipelagoBlocks {
                 .setId(ids.item())));
     }
 
-    // ---------------------------------------------------------------- Wind-Blöcke
+    // ---------------------------------------------------------------- Wind blocks
 
-    /** Böen-Platte: schleudert alles, was drauftritt, nach oben. */
+    /** Gust Pad: launches everything that steps on it upwards. */
     public static final Block GUST_PAD = register("gust_pad", GustPadBlock::new, "gust_pad",
             BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_TUFF).mapColor(MapColor.SNOW)
                     .pushReaction(PushReaction.POPPED));
 
-    /** Wolkenblock: halb durchsichtig, man kann drauf stehen, kein Fallschaden. */
+    /** Cloud Block: semi-transparent, you can stand on it, no fall damage. */
     public static final Block CLOUD_BLOCK = register("cloud_block", CloudBlock::new, "cloud_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.SNOW)
                     .strength(0.3F).sound(BlockSoundSets.WOOL).noOcclusion()
@@ -172,16 +172,16 @@ public final class ArchipelagoBlocks {
                     .isSuffocating((state, level, pos) -> false)
                     .isViewBlocking((state, level, pos, box) -> false));
 
-    /** Windfahne: zeigt die Windstärke an und gibt sie als Redstone-Signal aus. */
+    /** Wind Vane: shows the wind strength and outputs it as a redstone signal. */
     public static final Block WIND_VANE = register("wind_vane", WindVaneBlock::new, "wind_vane",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
                     .strength(3.0F, 6.0F).requiresCorrectToolForDrops()
                     .sound(BlockSoundSets.COPPER).noOcclusion()
                     .pushReaction(PushReaction.POPPED));
 
-    // ---------------------------------------------------------------- Hilfsklasse für Gestein
+    // ---------------------------------------------------------------- Helper class for stone
 
-    /** Eine komplette Gesteinsfamilie (12 Blöcke) aus einem Namen. */
+    /** A complete stone family (12 blocks) from one name. */
     public static final class StoneFamily {
         public final Block base, stairs, slab, wall;
         public final Block polished, polishedStairs, polishedSlab, polishedWall;
@@ -209,21 +209,21 @@ public final class ArchipelagoBlocks {
         }
     }
 
-    // ---------------------------------------------------------------- Registrierung
+    // ---------------------------------------------------------------- Registration
 
-    /** Block + normales Item. */
+    /** Block + normal item. */
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory,
                                   BlockBehaviour.Properties properties) {
         return register(name, factory, properties, false, null);
     }
 
-    /** Block + Item mit grauem Hinweistext im Tooltip (Schlüssel item.cloud-archipelago.<hint>.hint). */
+    /** Block + item with a gray hint text in the tooltip (key item.cloud-archipelago.<hint>.hint). */
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, String hint,
                                   BlockBehaviour.Properties properties) {
         return register(name, factory, properties, false, hint);
     }
 
-    /** Tür: braucht ein Item, das zwei Blöcke hoch Platz prüft. */
+    /** Door: needs an item that checks for two blocks of space. */
     private static Block registerDoor(String name, Function<BlockBehaviour.Properties, Block> factory,
                                       BlockBehaviour.Properties properties) {
         return register(name, factory, properties, true, null);
@@ -246,13 +246,13 @@ public final class ArchipelagoBlocks {
         return block;
     }
 
-    /** Meldet ein Block-Item an und verknüpft es mit seinem Block (für Mittelklick, Kreativ-Tab usw.). */
+    /** Registers a block item and links it to its block (for middle-click, creative tab etc.). */
     private static Item registerBlockItem(BlockItemId ids, BlockItem item) {
         item.registerBlocks(Item.BY_BLOCK, item);
         return Registry.register(BuiltInRegistries.ITEM, ids.item(), item);
     }
 
-    /** Nur Block, kein Item (z. B. Setzling im Blumentopf). */
+    /** Block only, no item (e.g. sapling in a flower pot). */
     private static Block registerBlockOnly(String name, Function<BlockBehaviour.Properties, Block> factory,
                                            BlockBehaviour.Properties properties) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, CloudArchipelago.id(name));
@@ -260,14 +260,14 @@ public final class ArchipelagoBlocks {
         return Registry.register(BuiltInRegistries.BLOCK, key, block);
     }
 
-    // ---------------------------------------------------------------- Start
+    // ---------------------------------------------------------------- Startup
 
     public static void initialize() {
-        // Axt: Stamm -> entrindeter Stamm (Ausrichtung bleibt erhalten)
+        // Axe: log -> stripped log (orientation is kept)
         BlockTransformerHelper.registerStripping(WINDWOOD_LOG, new CopyPropertiesProvider(STRIPPED_WINDWOOD_LOG));
         BlockTransformerHelper.registerStripping(WINDWOOD_WOOD, new CopyPropertiesProvider(STRIPPED_WINDWOOD_WOOD));
 
-        // Brennbarkeit wie bei Vanilla-Holz (Entzündung, Ausbreitung)
+        // Flammability like vanilla wood (ignition, spread)
         FlammableBlockRegistry fire = FlammableBlockRegistry.getDefaultInstance();
         for (Block b : new Block[]{WINDWOOD_LOG, WINDWOOD_WOOD, STRIPPED_WINDWOOD_LOG, STRIPPED_WINDWOOD_WOOD}) {
             fire.add(b, 5, 5);

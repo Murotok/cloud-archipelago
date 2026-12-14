@@ -5,8 +5,8 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Vergibt Fortschritte, die Minecraft nicht selbst erkennen kann
- * (in der JSON-Datei steht dafür der Auslöser "minecraft:impossible" mit dem Kriterium "done").
+ * Grants advancements that Minecraft cannot detect by itself
+ * (the JSON file uses the trigger "minecraft:impossible" with the criterion "done" for them).
  */
 public final class ModAdvancements {
 

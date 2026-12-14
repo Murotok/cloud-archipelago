@@ -10,11 +10,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Hängt der Spieler am Windsegel, gehen beide Arme nach oben zum Haltebügel. */
+/** When the player hangs on the Wind Glider, both arms go up to the handlebar. */
 @Mixin(PlayerModel.class)
 public class PlayerModelMixin {
 
-    /** Arme fast senkrecht nach oben und leicht nach außen (Bogenmaß). */
+    /** Arms almost straight up and slightly outwards (radians). */
     @Unique
     private static final float ARM_UP = (float) Math.PI * 0.94F;
     @Unique

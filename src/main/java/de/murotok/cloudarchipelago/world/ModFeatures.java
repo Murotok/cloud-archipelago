@@ -10,10 +10,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
-/** Eigene Feature-Typen + wo sie in der Welt eingesetzt werden. */
+/** Custom feature types + where they are used in the world. */
 public final class ModFeatures {
 
-    /** Typ "cloud-archipelago:wind_sanctuary" -> benutzt in worldgen/feature/wind_sanctuary.json */
+    /** Type "cloud-archipelago:wind_sanctuary" -> used in worldgen/feature/wind_sanctuary.json */
     public static void registerTypes() {
         Registry.register(BuiltInRegistries.FEATURE_TYPE,
                 CloudArchipelago.id("wind_sanctuary"), WindSanctuaryFeature.CODEC);
@@ -27,7 +27,7 @@ public final class ModFeatures {
     public static void initialize() {
         registerTypes();
 
-        // In allen Biomen aus dem Tag einsetzen; das Feature prueft selbst nochmal das Oberflaechen-Biom.
+        // Added to all biomes from the tag; the feature itself checks the surface biome again.
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(WindSanctuaryFeature.ALLOWED_BIOMES),
                 GenerationStep.Decoration.SURFACE_STRUCTURES,

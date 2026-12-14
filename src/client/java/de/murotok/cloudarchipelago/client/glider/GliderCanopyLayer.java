@@ -12,12 +12,12 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /**
- * Zeichnet den geöffneten Gleitschirm über dem Kopf des Spielers.
- * Das Modell ist ein normales Item-Modell: assets/cloud-archipelago/models/item/wind_glider_canopy.json
+ * Draws the open glider canopy above the player's head.
+ * The model is a normal item model: assets/cloud-archipelago/models/item/wind_glider_canopy.json
  */
 public class GliderCanopyLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
-    /** So weit über dem Hals sitzt der Mittelpunkt des Schirm-Modells (in Blöcken). */
+    /** This far above the neck sits the center of the canopy model (in blocks). */
     private static final float HEIGHT_ABOVE_NECK = 2.125F;
 
     public GliderCanopyLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent) {
@@ -33,9 +33,9 @@ public class GliderCanopyLayer extends RenderLayer<AvatarRenderState, PlayerMode
         if (canopy == null || canopy.isEmpty()) return;
 
         poseStack.pushPose();
-        // Am Oberkörper ausrichten (dreht sich mit dem Spieler mit)
+        // Align with the upper body (turns along with the player)
         this.getParentModel().body.translateAndRotate(poseStack);
-        // Im Modellraum zeigt y nach unten: also nach oben verschieben und dann umdrehen
+        // In model space y points down: so move up and then flip
         poseStack.translate(0.0F, -HEIGHT_ABOVE_NECK, 0.0F);
         poseStack.rotateDegrees(Axis.ZP, 180.0F);
         canopy.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);

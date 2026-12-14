@@ -13,28 +13,28 @@ import net.minecraft.world.phys.Vec3;
 
 public final class ThermalClient {
 
-    // Wie stark die Thermik dich pro Tick nach oben drückt
+    // How strongly the thermal pushes you upwards per tick
     private static final double LIFT_PER_TICK = 0.10;
-    // Maximale Steiggeschwindigkeit
+    // Maximum climb speed
     private static final double MAX_RISE_SPEED = 1.0;
-    // Zephyr-Elytra: so viel stärker trägt dich die Thermik
+    // Zephyr Elytra: this much stronger the thermal carries you
     private static final double ZEPHYR_LIFT_BONUS = 1.5;
-    // Zephyr-Elytra: so viel weniger sinkst du pro Tick beim Gleiten
+    // Zephyr Elytra: this much less you sink per tick while gliding
     private static final double ZEPHYR_GLIDE_ASSIST = 0.012;
 
-    // Strömungsabriss: unter dieser Vorwärtsgeschwindigkeit (Blöcke/Tick) trägt die Thermik gar nicht mehr
+    // Stall: below this forward speed (blocks/tick) the thermal doesn't carry you at all
     private static final double STALL_SPEED = 0.2;
-    // Ab dieser Vorwärtsgeschwindigkeit trägt die Thermik voll
+    // From this forward speed on the thermal carries you fully
     private static final double FULL_LIFT_SPEED = 0.5;
-    // Die Thermik hält deine Vorwärtsgeschwindigkeit bis zu diesem Wert ...
+    // The thermal keeps your forward speed up to this value ...
     private static final double CRUISE_SPEED = 0.6;
-    // ... indem sie pro Tick so viel Schwung zurückgibt
+    // ... by giving back this much momentum per tick
     private static final double SPEED_SUSTAIN = 0.015;
-    // ... aber nur, wenn du nicht steiler als so viele Grad hochziehst
+    // ... but only if you don't pull up steeper than this many degrees
     private static final float STEEP_CLIMB_PITCH = 25f;
 
     public static void register() {
-        // "Ruf tick() am Ende jedes Client-Ticks auf" (20-mal pro Sekunde)
+        // "Call tick() at the end of every client tick" (20 times per second)
         ClientTickEvents.END_CLIENT_TICK.register(ThermalClient::tick);
     }
 
@@ -45,7 +45,7 @@ public final class ThermalClient {
 
         boolean zephyrWings = player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.ZEPHYR_ELYTRA);
 
-        // Zephyr-Elytra: verliert beim Gleiten langsamer an Höhe (überall, nicht nur im Archipel)
+        // Zephyr Elytra: loses height more slowly while gliding (everywhere, not only in the Archipelago)
         if (zephyrWings && player.isFallFlying()) {
             Vec3 motion = player.getDeltaMovement();
             if (motion.y < 0) {
@@ -57,7 +57,7 @@ public final class ThermalClient {
 
         spawnParticles(level, player);
 
-        // Nur wenn du gerade mit der Elytra gleitest
+        // Only while you're gliding with the elytra
         if (player.isFallFlying()) {
             double lift = Thermals.liftAt(level, player.getX(), player.getY(), player.getZ());
             if (lift <= 0) return;
@@ -66,8 +66,8 @@ public final class ThermalClient {
             Vec3 motion = player.getDeltaMovement();
             double horizontal = Math.sqrt(motion.x * motion.x + motion.z * motion.z);
 
-            // Wie bei einem echten Segelflieger: ohne Vorwärtsfahrt kein Auftrieb.
-            // Wer in der Thermik steil hochzieht, bis er steht, verliert den Auftrieb und sackt durch.
+            // Like a real glider: no forward speed, no lift.
+            // Whoever pulls up steeply in the thermal until they stall loses lift and drops.
             double speedFactor = Math.clamp((horizontal - STALL_SPEED) / (FULL_LIFT_SPEED - STALL_SPEED), 0.0, 1.0);
             lift *= speedFactor;
             if (lift <= 0) return;
@@ -76,8 +76,8 @@ public final class ThermalClient {
             double newX = motion.x;
             double newZ = motion.z;
 
-            // Beim normalen Kreisen (nicht steil hochgezogen) hält die Thermik deinen Schwung,
-            // damit man nicht ständig abtauchen muss
+            // While circling normally (not pulled up steeply) the thermal keeps your momentum,
+            // so you don't have to keep diving
             boolean steepClimb = player.getXRot() < -STEEP_CLIMB_PITCH;
             if (!steepClimb && horizontal < CRUISE_SPEED) {
                 double target = Math.min(CRUISE_SPEED, horizontal + SPEED_SUSTAIN * lift);
@@ -95,7 +95,7 @@ public final class ThermalClient {
         int playerCellX = Math.floorDiv(player.getBlockX(), Thermals.CELL_SIZE);
         int playerCellZ = Math.floorDiv(player.getBlockZ(), Thermals.CELL_SIZE);
 
-        // Alle Felder im Umkreis von 2 Feldern um den Spieler durchgehen
+        // Go through all cells within 2 cells around the player
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 Thermals.Thermal thermal = Thermals.getThermal(level, playerCellX + dx, playerCellZ + dz, player.getY());

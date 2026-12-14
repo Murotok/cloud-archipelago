@@ -15,10 +15,10 @@ public final class ModCreativeTab {
             ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), CloudArchipelago.id("main"));
 
     public static final CreativeModeTab TAB = FabricCreativeModeTab.builder()
-            .icon(() -> new ItemStack(ModItems.WIND_FEATHER))       // Symbol des Tabs
+            .icon(() -> new ItemStack(ModItems.WIND_FEATHER))       // Tab icon
             .title(Component.translatable("itemGroup.cloud-archipelago"))
             .displayItems((params, output) -> {
-                // Alles, was in deinem Tab auftauchen soll. Neue Items hier ergänzen!
+                // Everything that should appear in your tab. Add new items here!
                 output.accept(ModItems.WIND_FEATHER);
                 output.accept(ModBlocks.UPDRAFT_ALTAR);
                 output.accept(ModItems.ANCHOR_STONE);
@@ -44,7 +44,7 @@ public final class ModCreativeTab {
                 output.accept(ModItems.WIND_TEA);
                 output.accept(ModEntities.SKY_RAY_SPAWN_EGG);
 
-                // Gestein, Thermalgestein und Windholz (Liste wird automatisch gefüllt)
+                // Stone, Thermal Stone and Windwood (the list is filled automatically)
                 ArchipelagoBlocks.CREATIVE_ORDER.forEach(output::accept);
             })
             .build();

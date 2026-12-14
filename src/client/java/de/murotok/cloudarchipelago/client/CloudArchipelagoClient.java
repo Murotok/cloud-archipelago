@@ -26,13 +26,13 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 public class CloudArchipelagoClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		// This entrypoint is suitable for 	setting up client-specific logic, such as rendering.
+		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
 		ThermalClient.register();
 		AbyssClient.register();
 		GliderClient.register();
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.SKY_RAY, SkyRayRenderer::new);
 
-		// Windsegel: Schirm über dem Kopf von Spielern
+		// Wind Glider: canopy above players' heads
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatarRenderer) {
 				@SuppressWarnings("unchecked")
@@ -41,7 +41,7 @@ public class CloudArchipelagoClient implements ClientModInitializer {
 			}
 		});
 
-		// Zephyr-Rüstung als 3D-Modell (GeckoLib)
+		// Zephyr armor as a 3D model (GeckoLib)
 		ZephyrArmorItem.clientRenderProvider = new GeoRenderProvider() {
 			private GeoArmorRenderer<ZephyrArmorItem, HumanoidRenderState> renderer;
 

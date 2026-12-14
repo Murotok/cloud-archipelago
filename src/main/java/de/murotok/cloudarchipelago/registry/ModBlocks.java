@@ -35,7 +35,7 @@ public final class ModBlocks {
                 .lightLevel(state -> state.getValue(DowndraftAltarBlock.HAS_ANCHOR) ? 7 : 0)
     );
 
-    // Zephyr-Erz: verhält sich wie Eisenerz (Steinspitzhacke nötig, Drop über Loot-Tabelle)
+    // Zephyr ore: behaves like iron ore (stone pickaxe needed, drops via loot table)
     public static final Block ZEPHYR_ORE = register(
             "zephyr_ore",
             Block::new,
@@ -52,7 +52,7 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
     );
 
-    // Meldet einen Block UND das passende Item (für Inventar/Kreativmenü) an
+    // Registers a block AND the matching item (for inventory/creative menu)
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
         Identifier id = CloudArchipelago.id(name);
         BlockItemId ids = BlockItemId.create(id, id);

@@ -6,19 +6,19 @@ import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Gleitsteuerung: Der Rochen fliegt immer vorwärts und dreht nur langsam,
- * dadurch fliegt er weite Bögen statt auf der Stelle zu schweben.
+ * Glide control: the ray always flies forwards and turns only slowly,
+ * so it flies wide arcs instead of hovering in place.
  */
 public class GlideMoveControl extends MoveControl<SkyRay> {
 
-    /** Normale Drehung pro Tick in Grad (bei voller Geschwindigkeit: Kurvenradius ≈ 5 Blöcke). */
+    /** Normal turn per tick in degrees (at full speed: turn radius ≈ 5 blocks). */
     private static final float TURN = 4.0F;
-    /** Nahe am Ziel dreht er enger, damit er es auch trifft. */
+    /** Close to the target it turns tighter so it actually reaches it. */
     private static final float TURN_CLOSE = 14.0F;
     private static final double CLOSE = 6.0;
-    /** Höchste Steig- und Sinkgeschwindigkeit. */
+    /** Maximum climb and sink speed. */
     private static final double MAX_VERTICAL = 0.15;
-    /** Wie schnell er auf die Zielgeschwindigkeit kommt (0..1). */
+    /** How fast it reaches the target speed (0..1). */
     private static final double ACCEL = 0.12;
 
     public GlideMoveControl(SkyRay mob) {
@@ -33,7 +33,7 @@ public class GlideMoveControl extends MoveControl<SkyRay> {
         }
         Vec3 motion = mob.getDeltaMovement();
         if (this.operation != Operation.MOVE_TO) {
-            // Kein Ziel: langsam ausgleiten
+            // No target: slowly glide to a stop
             mob.setDeltaMovement(motion.scale(0.97));
             return;
         }
@@ -48,7 +48,7 @@ public class GlideMoveControl extends MoveControl<SkyRay> {
             return;
         }
 
-        // Nach links/rechts drehen, aber nur ein Stück pro Tick
+        // Turn left/right, but only a little per tick
         float targetYaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
         float maxTurn = distance < CLOSE ? TURN_CLOSE : TURN;
         float yaw = rotlerp(mob.getYRot(), targetYaw, maxTurn);
@@ -66,6 +66,6 @@ public class GlideMoveControl extends MoveControl<SkyRay> {
 
         Vec3 target = new Vec3(vx, vy, vz);
         mob.setDeltaMovement(motion.add(target.subtract(motion).scale(ACCEL)));
-        mob.setXRot((float) (-vy / Math.max(speed, 0.05) * 25.0)); // Nase leicht hoch beim Steigen
+        mob.setXRot((float) (-vy / Math.max(speed, 0.05) * 25.0)); // Nose slightly up while climbing
     }
 }

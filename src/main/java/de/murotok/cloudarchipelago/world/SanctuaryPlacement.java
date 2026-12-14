@@ -1,51 +1,51 @@
 package de.murotok.cloudarchipelago.world;
 
 /**
- * Legt fest, WO ein Wind-Sanktuarium stehen DARF.
+ * Decides WHERE a Wind Sanctuary MAY stand.
  *
- * Die Welt wird in Regionen von SPACING x SPACING Chunks eingeteilt (wie bei Vanilla-Strukturen).
- * Pro Region gibt es genau einen Kandidaten-Chunk, der nur vom Welt-Seed abhaengt.
- * Ob dort wirklich ein Tempel entsteht, entscheidet WindSanctuaryFeature (Biom + flaches Gelaende).
+ * The world is divided into regions of SPACING x SPACING chunks (like vanilla structures).
+ * Each region has exactly one candidate chunk, which only depends on the world seed.
+ * Whether a temple is really built there is decided by WindSanctuaryFeature (biome + flat terrain).
  *
- * Weil alles nur vom Seed abhaengt, kommen Generierung und /cloudarchipelago locate_sanctuary
- * immer auf dieselben Kandidaten.
+ * Because everything only depends on the seed, world generation and /cloudarchipelago locate_sanctuary
+ * always arrive at the same candidates.
  */
 public final class SanctuaryPlacement {
 
-    /** Groesse einer Region in Chunks (32 = 512 Bloecke, wie Pillager-Aussenposten). */
+    /** Size of a region in chunks (32 = 512 blocks, like pillager outposts). */
     public static final int SPACING = 32;
-    /** Mindestabstand-Puffer: der Kandidat liegt in den ersten SPACING - SEPARATION Chunks der Region. */
+    /** Minimum distance buffer: the candidate lies in the first SPACING - SEPARATION chunks of the region. */
     public static final int SEPARATION = 16;
-    /** Eigenes "Salz", damit der Tempel nicht an denselben Stellen wie andere Dinge landet. */
+    /** Own "salt" so the temple doesn't end up in the same spots as other things. */
     private static final long SALT = 482915377L;
 
     private SanctuaryPlacement() {}
 
-    /** Region, in der ein Chunk liegt (funktioniert auch fuer negative Koordinaten). */
+    /** Region a chunk lies in (also works for negative coordinates). */
     public static int regionOf(int chunkCoord) {
         return Math.floorDiv(chunkCoord, SPACING);
     }
 
-    /** Kandidaten-Chunk X der Region (rx, rz). */
+    /** Candidate chunk X of region (rx, rz). */
     public static int candidateX(long seed, int rx, int rz) {
         long h = mix(seed ^ SALT ^ (rx * 341873128712L) ^ (rz * 132897987541L));
         return rx * SPACING + (int) Math.floorMod(h, (long) (SPACING - SEPARATION));
     }
 
-    /** Kandidaten-Chunk Z der Region (rx, rz). */
+    /** Candidate chunk Z of region (rx, rz). */
     public static int candidateZ(long seed, int rx, int rz) {
         long h = mix(seed ^ SALT ^ (rx * 341873128712L) ^ (rz * 132897987541L) ^ 0x5DEECE66DL);
         return rz * SPACING + (int) Math.floorMod(h, (long) (SPACING - SEPARATION));
     }
 
-    /** Ist dieser Chunk der Kandidat seiner Region? */
+    /** Is this chunk the candidate of its region? */
     public static boolean isCandidateChunk(long seed, int chunkX, int chunkZ) {
         int rx = regionOf(chunkX);
         int rz = regionOf(chunkZ);
         return candidateX(seed, rx, rz) == chunkX && candidateZ(seed, rx, rz) == chunkZ;
     }
 
-    /** SplitMix64: macht aus einer Zahl eine gut verteilte "Zufallszahl". */
+    /** SplitMix64: turns a number into a well-distributed "random" number. */
     private static long mix(long z) {
         z += 0x9E3779B97F4A7C15L;
         z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;

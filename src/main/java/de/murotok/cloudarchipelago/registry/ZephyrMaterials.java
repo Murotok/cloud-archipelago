@@ -14,29 +14,29 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
 
-/** Die Werte für Zephyr-Werkzeuge und -Rüstung. Etwas besser als Eisen, schwächer als Diamant. */
+/** The values for Zephyr tools and armor. A bit better than iron, weaker than diamond. */
 public final class ZephyrMaterials {
 
-    // Blöcke, die Zephyr-Werkzeuge NICHT abbauen können (wie bei Eisen: z. B. Obsidian)
+    // Blocks that Zephyr tools CANNOT mine (like iron: e.g. obsidian)
     public static final TagKey<Block> INCORRECT_FOR_ZEPHYR_TOOL =
             TagKey.create(Registries.BLOCK, CloudArchipelago.id("incorrect_for_zephyr_tool"));
 
-    // Womit man Zephyr-Sachen am Amboss reparieren kann (Zephyr-Barren)
+    // What repairs Zephyr gear on the anvil (Zephyr Ingot)
     public static final TagKey<Item> REPAIRS_ZEPHYR =
             TagKey.create(Registries.ITEM, CloudArchipelago.id("repairs_zephyr"));
 
     public static final ToolMaterial TOOL = new ToolMaterial(
             INCORRECT_FOR_ZEPHYR_TOOL,
-            800,    // Haltbarkeit (Eisen 250, Diamant 1561)
-            7.0F,   // Abbaugeschwindigkeit (Eisen 6, Diamant 8)
-            2.5F,   // Bonus-Schaden (Eisen 2, Diamant 3)
-            18,     // Verzauberbarkeit (Eisen 14, Gold 22)
+            800,    // durability (iron 250, diamond 1561)
+            7.0F,   // mining speed (iron 6, diamond 8)
+            2.5F,   // bonus damage (iron 2, diamond 3)
+            18,     // enchantability (iron 14, gold 22)
             REPAIRS_ZEPHYR
     );
 
-    public static final int ARMOR_BASE_DURABILITY = 25; // Eisen 15, Diamant 33
+    public static final int ARMOR_BASE_DURABILITY = 25; // iron 15, diamond 33
 
-    // Verweist auf assets/cloud-archipelago/equipment/zephyr.json (die getragene Rüstung)
+    // Refers to assets/cloud-archipelago/equipment/zephyr.json (the worn armor)
     public static final ResourceKey<EquipmentAsset> EQUIPMENT_ASSET =
             ResourceKey.create(EquipmentAssets.ROOT_ID, CloudArchipelago.id("zephyr"));
 
@@ -48,10 +48,10 @@ public final class ZephyrMaterials {
                     ArmorType.LEGGINGS, 5,
                     ArmorType.BOOTS, 3
             ),
-            15,                          // Verzauberbarkeit
-            SoundEvents.ARMOR_EQUIP_IRON, // Geräusch beim Anziehen
-            1.0F,                        // Härte (Diamant 2)
-            0.0F,                        // Rückstoß-Widerstand
+            15,                          // enchantability
+            SoundEvents.ARMOR_EQUIP_IRON, // equip sound
+            1.0F,                        // toughness (diamond 2)
+            0.0F,                        // knockback resistance
             REPAIRS_ZEPHYR,
             EQUIPMENT_ASSET
     );

@@ -58,7 +58,7 @@ public final class ModItems {
             new Item.Properties()
     );
 
-    // ---------- Zephyr-Werkzeuge ----------
+    // ---------- Zephyr tools ----------
     public static final Item ZEPHYR_SWORD = register("zephyr_sword", Item::new,
             new Item.Properties().sword(ZephyrMaterials.TOOL, 3.0F, -2.4F));
     public static final Item ZEPHYR_PICKAXE = register("zephyr_pickaxe", Item::new,
@@ -70,7 +70,7 @@ public final class ModItems {
     public static final Item ZEPHYR_HOE = register("zephyr_hoe", Item::new,
             new Item.Properties().hoe(ZephyrMaterials.TOOL, -2.0F, -1.0F));
 
-    // ---------- Zephyr-Rüstung ----------
+    // ---------- Zephyr armor ----------
     public static final Item ZEPHYR_HELMET = register("zephyr_helmet", ZephyrArmorItem::new,
             new Item.Properties().humanoidArmor(ZephyrMaterials.ARMOR, ArmorType.HELMET)
                     .durability(ArmorType.HELMET.getDurability(ZephyrMaterials.ARMOR_BASE_DURABILITY)));
@@ -84,13 +84,13 @@ public final class ModItems {
             new Item.Properties().humanoidArmor(ZephyrMaterials.ARMOR, ArmorType.BOOTS)
                     .durability(ArmorType.BOOTS.getDurability(ZephyrMaterials.ARMOR_BASE_DURABILITY)));
 
-    // ---------- Wind-Ausrüstung ----------
-    /** Zeigt auf die nächste Thermiksäule. */
+    // ---------- Wind gear ----------
+    /** Points to the nearest thermal column. */
     public static final Item WIND_COMPASS = register("wind_compass", WindCompassItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)
                     .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
-    /** Verbesserte Elytra: mehr Auftrieb in der Thermik, verliert langsamer an Höhe. */
+    /** Upgraded elytra: more lift in thermals, loses height more slowly. */
     public static final Item ZEPHYR_ELYTRA = register("zephyr_elytra", Item::new,
             new Item.Properties().durability(864).rarity(Rarity.EPIC)
                     .component(DataComponents.GLIDER, Unit.INSTANCE)
@@ -101,19 +101,19 @@ public final class ModItems {
                             .build())
                     .repairable(ZEPHYR_INGOT));
 
-    /** Windsegel: per Rechtsklick öffnen, in der Hand halten und fallen, dann gleitet man. Für den Anfang, vor der Elytra. */
+    /** Wind Glider: open it with right-click, hold it in your hand and fall, then you glide. For the early game, before the elytra. */
     public static final Item WIND_GLIDER = register("wind_glider", WindGliderItem::new,
             new Item.Properties().durability(320).rarity(Rarity.UNCOMMON)
                     .repairable(Items.PHANTOM_MEMBRANE)
                     .component(DataComponents.LORE, hint("wind_glider")));
 
-    // ---------- Essen ----------
-    /** Wolkenbeerenkuchen: sättigt gut. */
+    // ---------- Food ----------
+    /** Cloudberry Pie: very filling. */
     public static final Item CLOUDBERRY_PIE = register("cloudberry_pie", Item::new,
             new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.4F).build()));
 
-    /** Windtee: kurz langsamer Fall und Sprungkraft. Die leere Flasche bleibt übrig. */
-    public static final int WIND_TEA_DURATION = 20 * 45; // 45 Sekunden
+    /** Wind Tea: short slow falling and jump boost. The empty bottle is left over. */
+    public static final int WIND_TEA_DURATION = 20 * 45; // 45 seconds
     public static final Item WIND_TEA = register("wind_tea", Item::new,
             new Item.Properties().stacksTo(16)
                     .component(DataComponents.LORE, hint("wind_tea"))
@@ -126,13 +126,13 @@ public final class ModItems {
                                             new MobEffectInstance(MobEffects.JUMP_BOOST, WIND_TEA_DURATION, 0))))
                                     .build()));
 
-    /** Grauer Hinweistext unter dem Namen (Schlüssel: item.cloud-archipelago.<name>.hint in der Sprachdatei). */
+    /** Gray hint text below the name (key: item.cloud-archipelago.<name>.hint in the language file). */
     public static ItemLore hint(String name) {
         return new ItemLore(List.of(Component.translatable("item.cloud-archipelago." + name + ".hint")
                 .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false))));
     }
 
-    // Meldet ein Item bei Minecraft an, unter "cloud-archipelago:<name>"
+    // Registers an item with Minecraft as "cloud-archipelago:<name>"
     private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, CloudArchipelago.id(name));
         Item item = factory.apply(properties.setId(key));
@@ -140,7 +140,7 @@ public final class ModItems {
     }
 
     public static void initialize() {
-        // Feder im Kreativmenü unter "Zutaten" anzeigen
+        // Show the feather in the creative menu under "Ingredients"
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
                 .register(tab -> tab.accept(WIND_FEATHER));
     }

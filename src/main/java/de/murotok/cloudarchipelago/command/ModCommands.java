@@ -30,15 +30,15 @@ import java.util.List;
 /**
  * /cloudarchipelago locate_sanctuary
  *
- * Geht die Kandidaten-Chunks um dich herum durch (naechste zuerst), filtert nach Biom
- * und laesst die naechsten wirklich generieren, um zu pruefen, ob dort ein Tempel steht
- * (er kann wegen zu steilem Gelaende oder Wasser ausfallen).
+ * Goes through the candidate chunks around you (nearest first), filters by biome
+ * and actually generates the nearest ones to check whether a temple stands there
+ * (it can be skipped because of too steep terrain or water).
  */
 public final class ModCommands {
 
-    /** So viele Regionen (je 512 Bloecke) in jede Richtung wird gesucht -> ca. 12.000 Bloecke. */
+    /** This many regions (512 blocks each) are searched in every direction -> about 12,000 blocks. */
     private static final int SEARCH_REGIONS = 24;
-    /** So viele Kandidaten werden maximal echt generiert und geprueft (kostet etwas Zeit). */
+    /** At most this many candidates are really generated and checked (takes some time). */
     private static final int MAX_VERIFY = 10;
 
     public static void initialize() {
@@ -52,7 +52,7 @@ public final class ModCommands {
 
     private record Candidate(int x, int z, double distance) {}
 
-    /** "locate" mit je einem festen Unterbefehl pro Struktur (Text-Argumente mag 26.4 hier nicht). */
+    /** "locate" with one fixed subcommand per structure (26.4 doesn't like text arguments here). */
     private static LiteralArgumentBuilder<CommandSourceStack> locateCommands() {
         LiteralArgumentBuilder<CommandSourceStack> locate = Commands.literal("locate");
         for (String name : SKY_STRUCTURES) {
@@ -61,12 +61,12 @@ public final class ModCommands {
         return locate;
     }
 
-    /** Himmels-Strukturen, die /cloudarchipelago locate kennt (= Dateinamen unter worldgen/feature/). */
+    /** Sky structures known to /cloudarchipelago locate (= file names under worldgen/feature/). */
     private static final List<String> SKY_STRUCTURES = List.of("abyss_citadel", "lighthouse", "airship_wreck", "crashed_airship");
 
     /**
      * /cloudarchipelago locate <structure>
-     * Sucht die nächsten Kandidaten im Archipel, lässt sie generieren und meldet die erste echte Struktur.
+     * Searches the nearest candidates in the Archipelago, generates them and reports the first real structure.
      */
     private static int locateSky(CommandSourceStack source, String name) {
         ServerLevel level = source.getServer().getLevel(Thermals.ARCHIPELAGO);
@@ -78,7 +78,7 @@ public final class ModCommands {
             return 0;
         }
 
-        // Im Archipel von der eigenen Position aus suchen, sonst von 0/0
+        // In the Archipelago search from your own position, otherwise from 0/0
         boolean inArchipelago = source.getLevel().dimension().equals(Thermals.ARCHIPELAGO);
         Vec3 here = inArchipelago ? source.getPosition() : Vec3.ZERO;
         RegionGrid grid = sky.grid();
@@ -102,7 +102,7 @@ public final class ModCommands {
         int checked = 0;
         for (Candidate c : candidates) {
             if (checked++ >= MAX_VERIFY_SKY) break;
-            level.getChunk(c.x, c.z); // erzwingt die Generierung inkl. Features
+            level.getChunk(c.x, c.z); // forces generation including features
             switch (SkyStructures.lookup(name, c.x, c.z)) {
                 case PLACED -> {
                     BlockPos pos = SkyStructures.position(name, c.x, c.z);
@@ -124,7 +124,7 @@ public final class ModCommands {
         return 0;
     }
 
-    /** Himmels-Strukturen: so viele Kandidaten werden höchstens generiert und geprüft. */
+    /** Sky structures: at most this many candidates are generated and checked. */
     private static final int MAX_VERIFY_SKY = 16;
 
     private static int locateSanctuary(CommandSourceStack source) {
@@ -140,7 +140,7 @@ public final class ModCommands {
         int playerRx = SanctuaryPlacement.regionOf(((int) Math.floor(here.x)) >> 4);
         int playerRz = SanctuaryPlacement.regionOf(((int) Math.floor(here.z)) >> 4);
 
-        // 1) Alle Kandidaten im Suchgebiet, deren Biom passt (schnell, ohne Chunks zu laden)
+        // 1) All candidates in the search area whose biome fits (fast, without loading chunks)
         List<Candidate> candidates = new ArrayList<>();
         for (int rx = playerRx - SEARCH_REGIONS; rx <= playerRx + SEARCH_REGIONS; rx++) {
             for (int rz = playerRz - SEARCH_REGIONS; rz <= playerRz + SEARCH_REGIONS; rz++) {
@@ -160,7 +160,7 @@ public final class ModCommands {
             return 0;
         }
 
-        // 2) Die naechsten Kandidaten wirklich generieren und nach dem Altar suchen
+        // 2) Really generate the nearest candidates and look for the altar
         source.sendSuccess(() -> Component.translatable("commands.cloud-archipelago.locate_sanctuary.searching"), false);
         int checked = 0;
         for (Candidate c : candidates) {
@@ -177,9 +177,9 @@ public final class ModCommands {
         return 0;
     }
 
-    /** Laedt/generiert den Chunk und sucht den Updraft-Altar rund um die Tempelmitte. */
+    /** Loads/generates the chunk and looks for the Updraft Altar around the temple center. */
     private static BlockPos findAltar(ServerLevel level, int cx, int cz) {
-        level.getChunk(cx >> 4, cz >> 4); // erzwingt komplette Generierung inkl. Features
+        level.getChunk(cx >> 4, cz >> 4); // forces full generation including features
         int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE, cx, cz);
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dx = -10; dx <= 10; dx++) {

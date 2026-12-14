@@ -6,12 +6,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 
 /**
- * Merkt sich (nur solange der Server läuft), wo Himmels-Strukturen gesetzt wurden.
- * Wird von /cloudarchipelago locate benutzt.
+ * Remembers (only while the server is running) where sky structures were placed.
+ * Used by /cloudarchipelago locate.
  */
 public final class SkyStructures {
 
-    /** Name der Struktur -> (Chunk -> Position der Struktur, oder null = dort abgelehnt) */
+    /** Structure name -> (chunk -> structure position, or null = rejected there) */
     private static final Map<String, Map<Long, BlockPos>> PLACED = new ConcurrentHashMap<>();
     private static final BlockPos REJECTED = new BlockPos(Integer.MIN_VALUE, 0, 0);
 

@@ -9,10 +9,10 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 
-/** Asche und Nebelfetzen, die im Abgrund an dir vorbei nach oben ziehen. */
+/** Ash and mist wisps that drift upwards past you in the abyss. */
 public final class AbyssClient {
 
-    /** Schon etwas über dem Abgrund fangen die ersten Partikel an. */
+    /** The first particles start a little above the abyss. */
     private static final int START_Y = Abyss.ABYSS_Y + 16;
 
     public static void register() {
@@ -26,7 +26,7 @@ public final class AbyssClient {
         if (!level.dimension().equals(Thermals.ARCHIPELAGO)) return;
         if (player.getY() > START_Y) return;
 
-        // je tiefer, desto dichter (0 .. 1)
+        // the deeper, the denser (0 .. 1)
         double depth = Math.min(1.0, (START_Y - player.getY()) / 48.0);
         int count = 2 + (int) (depth * 14);
         ThreadLocalRandom r = ThreadLocalRandom.current();

@@ -15,13 +15,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Die Lebewesen des Archipels. */
+/** The creatures of the Archipelago. */
 public final class ModEntities {
 
     public static final ResourceKey<EntityType<?>> SKY_RAY_KEY =
             ResourceKey.create(Registries.ENTITY_TYPE, CloudArchipelago.id("sky_ray"));
 
-    /** Wolkenrochen: 4 Blöcke Spannweite, Hitbox 3 breit und 0,7 hoch. */
+    /** Sky Ray: 4 blocks wingspan, hitbox 3 wide and 0.7 high. */
     public static final EntityType<SkyRay> SKY_RAY = Registry.register(BuiltInRegistries.ENTITY_TYPE, SKY_RAY_KEY,
             EntityType.Builder.of(SkyRay::new, MobCategory.CREATURE)
                     .sized(3.0F, 0.7F)

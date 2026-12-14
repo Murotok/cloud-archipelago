@@ -20,11 +20,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Merkt sich beim Vorbereiten des Spieler-Renderzustands, ob ein geöffnetes Windsegel gehalten wird. */
+/** While preparing the player's render state, remembers whether an open Wind Glider is held. */
 @Mixin(AvatarRenderer.class)
 public class AvatarRendererMixin {
 
-    /** Ein Segel, das als Schirm-Modell gezeichnet wird (assets/cloud-archipelago/items/wind_glider_canopy.json). */
+    /** A glider that is drawn as the canopy model (assets/cloud-archipelago/items/wind_glider_canopy.json). */
     @Unique
     private static ItemStack cloudArchipelago$canopyStack;
 

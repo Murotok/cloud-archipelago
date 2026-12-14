@@ -13,22 +13,22 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 
 public final class ModLoot {
 
-    // Welche Vanilla-Truhen eine Chance auf eine Windfeder bekommen (Chance in Prozent)
+    // Which vanilla chests get a chance at a wind feather (chance in percent)
     private static final Map<ResourceKey<LootTable>, Integer> FEATHER_CHANCES = Map.of(
-            vanilla("chests/trial_chambers/corridor"), 10,        // normale Truhen in den Gängen
-            vanilla("chests/trial_chambers/reward"), 20,          // Tresor (Vault)
-            vanilla("chests/trial_chambers/reward_ominous"), 40   // Unheilvoller Tresor
+            vanilla("chests/trial_chambers/corridor"), 10,        // regular chests in the corridors
+            vanilla("chests/trial_chambers/reward"), 20,          // vault
+            vanilla("chests/trial_chambers/reward_ominous"), 40   // ominous vault
     );
 
     public static void initialize() {
-        // Wird für jede Loot-Tabelle aufgerufen, wenn Minecraft sie lädt
+        // Called for every loot table when Minecraft loads it
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            if (!source.isBuiltin()) return;          // Nur Vanilla-Tabellen anfassen
+            if (!source.isBuiltin()) return;          // Only touch vanilla tables
 
             Integer chance = FEATHER_CHANCES.get(key);
-            if (chance == null) return;               // Nicht in unserer Liste -> nichts tun
+            if (chance == null) return;               // Not in our list -> do nothing
 
-            // Ein zusätzlicher Pool: "chance" zu (100 - chance) Feder gegen nichts
+            // One extra pool: "chance" to (100 - chance) feather versus nothing
             tableBuilder.withPool(LootPool.lootPool()
                     .add(LootItem.lootTableItem(ModItems.WIND_FEATHER).setWeight(chance))
                     .add(EmptyLootItem.emptyItem().setWeight(100 - chance)));

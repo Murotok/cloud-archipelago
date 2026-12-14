@@ -5,15 +5,15 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 
-/** Zeichnet einen Windwirbel aus Partikeln und beschreibt seine Trichterform. */
+/** Draws a whirlwind out of particles and describes its funnel shape. */
 public final class WindVortex {
 
-    private static final int ARMS = 3;            // Anzahl der Spiral-Arme
-    private static final int POINTS_PER_ARM = 5;  // Partikel pro Arm und Tick
-    private static final double SPIN_SPEED = 0.3; // wie schnell sich der Wirbel dreht
-    private static final double TWIST = 0.25;     // wie stark die Arme verdreht sind
+    private static final int ARMS = 3;            // number of spiral arms
+    private static final int POINTS_PER_ARM = 5;  // particles per arm and tick
+    private static final double SPIN_SPEED = 0.3; // how fast the whirlwind spins
+    private static final double TWIST = 0.25;     // how strongly the arms are twisted
 
-    /** Radius des Trichters in Höhe/Tiefe h. Der Fallwind-Trichter startet breiter. */
+    /** Radius of the funnel at height/depth h. The downdraft funnel starts wider. */
     public static double radiusAt(double h) {
         return radiusAt(h, false);
     }
@@ -22,19 +22,19 @@ public final class WindVortex {
         return (downward ? 2.0 : 1.0) + Math.max(0, h) * 0.06;
     }
 
-    /** Aufwind (nach oben), so wie bisher. */
+    /** Updraft (upwards), as before. */
     public static void spawn(ServerLevel level, BlockPos base, int height) {
         spawn(level, base, height, false);
     }
 
-    /** Wirbel nach oben (downward = false) oder nach unten (downward = true). */
+    /** Whirlwind upwards (downward = false) or downwards (downward = true). */
     public static void spawn(ServerLevel level, BlockPos base, int height, boolean downward) {
         RandomSource random = level.getRandom();
         long time = level.getGameTime();
         double cx = base.getX() + 0.5;
         double cz = base.getZ() + 0.5;
-        double dir = downward ? -1 : 1;                              // Richtung: +1 hoch, -1 runter
-        double start = downward ? base.getY() : base.getY() + 1.0;   // Aufwind über, Fallwind unter dem Altar
+        double dir = downward ? -1 : 1;                              // direction: +1 up, -1 down
+        double start = downward ? base.getY() : base.getY() + 1.0;   // updraft above, downdraft below the altar
 
         for (int arm = 0; arm < ARMS; arm++) {
             double armOffset = arm * (2 * Math.PI / ARMS);
@@ -55,14 +55,14 @@ public final class WindVortex {
             }
         }
 
-        // Glühen am Altar: türkis beim Aufwind, violett beim Fallwind
+        // Glow at the altar: turquoise for the updraft, violet for the downdraft
         if (downward) {
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, cx, start - 0.5, cz, 4, 1.2, 0.3, 1.2, 0.02);
         } else {
             level.sendParticles(ParticleTypes.GLOW, cx, start + 0.5, cz, 3, 0.8, 0.3, 0.8, 0.02);
         }
 
-        // Ab und zu eine kleine Windböe irgendwo im Trichter
+        // Now and then a small gust somewhere in the funnel
         if (random.nextInt(6) == 0) {
             double h = random.nextDouble() * height;
             double angle = random.nextDouble() * 2 * Math.PI;

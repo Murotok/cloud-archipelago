@@ -18,14 +18,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Böen-Platte: Wer drauftritt, wird von einem Windstoß hochgeschleudert (etwa 10 Blöcke).
- * Schleichen hält dich unten. Landen auf der Platte macht keinen Fallschaden.
+ * Gust Pad: whoever steps on it is launched upwards by a gust of wind (about 10 blocks).
+ * Sneaking keeps you down. Landing on the pad causes no fall damage.
  */
 public class GustPadBlock extends Block {
 
-    /** Startgeschwindigkeit nach oben (1.4 ≈ 10 Blöcke hoch). */
+    /** Upward launch speed (1.4 ≈ 10 blocks high). */
     private static final double LAUNCH_SPEED = 1.4;
-    /** Nur auslösen, wenn das Wesen nicht schon nach oben fliegt. */
+    /** Only trigger if the entity isn't already flying upwards. */
     private static final double MAX_UPWARD_SPEED_TO_TRIGGER = 0.3;
 
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 3, 16);
@@ -47,7 +47,7 @@ public class GustPadBlock extends Block {
         if (motion.y > MAX_UPWARD_SPEED_TO_TRIGGER) return;
 
         if (entity instanceof Player player) {
-            // Spieler steuern ihre Bewegung selbst: nur auf ihrem eigenen Client anstoßen
+            // Players control their own movement: only push them on their own client
             if (!level.isClientSide() || !player.isLocalPlayer()) return;
             launch(entity, motion);
             level.playLocalSound(entity, SoundEvents.WIND_CHARGE_BURST, SoundSource.BLOCKS, 0.6f, 1.2f);
@@ -59,10 +59,10 @@ public class GustPadBlock extends Block {
             return;
         }
 
-        // Tiere, Monster, Items: das macht der Server
+        // Animals, monsters, items: the server handles those
         if (level instanceof ServerLevel serverLevel) {
             launch(entity, motion);
-            entity.needsSync = true; // neue Geschwindigkeit an alle Clients schicken
+            entity.needsSync = true; // send the new velocity to all clients
             serverLevel.playSound(null, pos, SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.BLOCKS, 0.4f, 1.3f);
             serverLevel.sendParticles(ParticleTypes.GUST, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5,
                     3, 0.3, 0.1, 0.3, 0.0);
@@ -76,12 +76,12 @@ public class GustPadBlock extends Block {
 
     @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
-        // Der Windstoß fängt dich auf: kein Fallschaden
+        // The gust catches you: no fall damage
     }
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        // Kleine Luftwirbel, damit man die Platte als "aktiv" erkennt
+        // Small air swirls so you can tell the pad is "active"
         if (random.nextInt(3) == 0) {
             level.addParticle(ParticleTypes.CLOUD,
                     pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.25, pos.getZ() + 0.2 + random.nextDouble() * 0.6,

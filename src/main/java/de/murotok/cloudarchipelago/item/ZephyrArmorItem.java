@@ -10,21 +10,21 @@ import java.util.function.Consumer;
 import net.minecraft.world.item.Item;
 
 /**
- * Zephyr-Rüstung als 3D-Modell (GeckoLib).
- * Modell:      assets/cloud-archipelago/geckolib/models/item/armor/zephyr_armor.geo.json
+ * Zephyr armor as a 3D model (GeckoLib).
+ * Model:       assets/cloud-archipelago/geckolib/models/item/armor/zephyr_armor.geo.json
  * Animation:   assets/cloud-archipelago/geckolib/animations/item/armor/zephyr_armor.animation.json
- * Textur:      assets/cloud-archipelago/textures/item/armor/zephyr_armor.png
+ * Texture:     assets/cloud-archipelago/textures/item/armor/zephyr_armor.png
  */
 public class ZephyrArmorItem extends Item implements GeoItem {
 
-    /** Die Flügel an Helm und Rücken bewegen sich leicht im Wind. */
+    /** The wings on the helmet and back move gently in the wind. */
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.zephyr_armor.idle");
 
     /**
-     * Der Renderer (ein GeoRenderProvider) gehört zum Client und wird beim Client-Start hier eingetragen
-     * (siehe CloudArchipelagoClient). Der Server braucht ihn nicht.
-     * Absichtlich als Object: Der gemeinsame Code darf keine Client-Klassen von GeckoLib kennen,
-     * sonst schlägt das Kompilieren fehl.
+     * The renderer (a GeoRenderProvider) belongs to the client and is set here when the client starts
+     * (see CloudArchipelagoClient). The server doesn't need it.
+     * Deliberately an Object: the shared code must not know GeckoLib's client classes,
+     * otherwise compiling fails.
      */
     public static Object clientRenderProvider;
 

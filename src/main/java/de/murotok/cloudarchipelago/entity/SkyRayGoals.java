@@ -10,25 +10,25 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
-/** Die eigenen KI-Ziele des Wolkenrochens. */
+/** The Sky Ray's own AI goals. */
 final class SkyRayGoals {
 
-    /** Höhe über dem Boden, in der er normalerweise gleitet. */
+    /** Height above the ground at which it usually glides. */
     static final int MIN_HEIGHT = 8;
     static final int MAX_HEIGHT = 40;
 
-    /** Boden unter (x, z), oder Integer.MIN_VALUE wenn dort nur Leere ist (zwischen den Inseln). */
+    /** Ground below (x, z), or Integer.MIN_VALUE if there is only void there (between the islands). */
     static int groundAt(Level level, double x, double z) {
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
         return top <= level.getMinY() + 1 ? Integer.MIN_VALUE : top;
     }
 
-    /** Eine sinnvolle Flughöhe bei (x, z): über dem Boden, nie im Abgrund. */
+    /** A sensible flight height at (x, z): above the ground, never in the abyss. */
     static double cruiseHeight(SkyRay ray, double x, double z, int min, int max) {
         int ground = groundAt(ray.level(), x, z);
         double y;
         if (ground == Integer.MIN_VALUE) {
-            // Keine Insel darunter: ungefähr auf der aktuellen Höhe bleiben
+            // No island below: stay at about the current height
             y = ray.getY() + ray.getRandom().nextInt(13) - 6;
         } else {
             y = ground + min + ray.getRandom().nextInt(max - min + 1);
@@ -36,13 +36,13 @@ final class SkyRayGoals {
         return Math.max(y, Abyss.ABYSS_Y + 24);
     }
 
-    // ---------------------------------------------------------------- Zurückschlagen
+    // ---------------------------------------------------------------- Retaliation
 
-    /** Wie ein Eisengolem: den Angreifer verfolgen und mit Windstößen bekämpfen. */
+    /** Like an iron golem: chase the attacker and fight it with gusts. */
     static final class RetaliateGoal extends Goal {
-        /** Weiter weg als das: Verfolgung abbrechen. */
+        /** Farther away than this: stop chasing. */
         private static final double GIVE_UP_DISTANCE = 40.0;
-        /** So lange ohne Treffer: aufgeben (30 Sekunden). */
+        /** This long without a hit: give up (30 seconds). */
         private static final int GIVE_UP_TICKS = 600;
         private final SkyRay ray;
         private int ticksWithoutHit;
@@ -86,7 +86,7 @@ final class SkyRayGoals {
             ticksWithoutHit++;
             ray.getLookControl().setLookAt(target, 30.0F, 30.0F);
 
-            // Leicht über dem Ziel anfliegen, damit der Stoß nach außen und oben geht
+            // Approach slightly above the target so the gust pushes outwards and upwards
             ray.getMoveControl().setWantedPosition(target.getX(), target.getY() + 1.5, target.getZ(), 1.8);
 
             double reach = SkyRay.GUST_RANGE + ray.getBbWidth() / 2;
@@ -98,9 +98,9 @@ final class SkyRayGoals {
         }
     }
 
-    // ---------------------------------------------------------------- Ausruhen
+    // ---------------------------------------------------------------- Resting
 
-    /** Nachts landen manche Rochen auf einer Insel und liegen dort flach. */
+    /** At night some rays land on an island and lie flat there. */
     static final class RestGoal extends Goal {
         private final SkyRay ray;
         private double groundY;
@@ -146,12 +146,12 @@ final class SkyRayGoals {
         public void stop() {
             if (ray.isResting()) {
                 ray.setResting(false);
-                ray.setDeltaMovement(ray.getDeltaMovement().add(0, 0.3, 0)); // abheben
+                ray.setDeltaMovement(ray.getDeltaMovement().add(0, 0.3, 0)); // take off
             }
         }
     }
 
-    // ---------------------------------------------------------------- In Thermiken kreisen
+    // ---------------------------------------------------------------- Circling in thermals
 
     static final class RideThermalGoal extends Goal {
         private final SkyRay ray;
@@ -218,7 +218,7 @@ final class SkyRayGoals {
             boolean inside = distance < thermal.radius() + 2;
             ray.setSoaring(inside);
 
-            // Punkt ein Stück weiter auf dem Kreis anpeilen, etwas höher als jetzt
+            // Aim at a point a bit further along the circle, slightly higher than now
             if (inside) angle += 0.35 / radius * 3;
             double tx = thermal.x() + Math.cos(angle) * radius;
             double tz = thermal.z() + Math.sin(angle) * radius;
@@ -233,7 +233,7 @@ final class SkyRayGoals {
         }
     }
 
-    // ---------------------------------------------------------------- Umhergleiten
+    // ---------------------------------------------------------------- Wandering
 
     static final class WanderGlideGoal extends Goal {
         private final SkyRay ray;
@@ -257,7 +257,7 @@ final class SkyRayGoals {
         @Override
         public void start() {
             ticks = 0;
-            float yaw = ray.getYRot() + (ray.getRandom().nextFloat() - 0.5F) * 140.0F; // meist grob geradeaus weiter
+            float yaw = ray.getYRot() + (ray.getRandom().nextFloat() - 0.5F) * 140.0F; // mostly roughly straight ahead
             double distance = 16 + ray.getRandom().nextInt(25);
             Vec3 dir = Vec3.directionFromRotation(0, yaw);
             double x = ray.getX() + dir.x * distance;

@@ -18,15 +18,15 @@ import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.level.Level;
 
 /**
- * Windkompass: Die Nadel zeigt im Archipel auf die nächste aktive Thermiksäule.
- * Rechtsklick sagt dir, wie weit sie entfernt ist.
+ * Wind Compass: in the Archipelago the needle points to the nearest active thermal column.
+ * Right-click tells you how far away it is.
  *
- * Trick: Wir benutzen das "Leitstein"-Datenfeld der normalen Kompass-Nadel und
- * setzen das Ziel jede Sekunde neu. Ohne Ziel dreht sich die Nadel.
+ * Trick: we use the "lodestone" data field of the normal compass needle and
+ * set the target again every second. Without a target the needle spins.
  */
 public class WindCompassItem extends Item {
 
-    /** So viele Thermik-Felder (je 48 Blöcke) wird in jede Richtung gesucht. */
+    /** This many thermal cells (48 blocks each) are searched in every direction. */
     private static final int SEARCH_CELLS = 4;
 
     public WindCompassItem(Properties properties) {
@@ -35,7 +35,7 @@ public class WindCompassItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
-        if (level.getGameTime() % 20 != 0) return; // 1x pro Sekunde reicht
+        if (level.getGameTime() % 20 != 0) return; // once per second is enough
 
         Thermals.Thermal nearest = level.dimension().equals(Thermals.ARCHIPELAGO) ? findNearest(level, entity) : null;
         if (nearest == null) {
@@ -61,7 +61,7 @@ public class WindCompassItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
-    /** Nächste aktive Thermiksäule auf der Höhe des Spielers. */
+    /** Nearest active thermal column at the player's height. */
     private static Thermals.Thermal findNearest(Level level, Entity entity) {
         int cellX = Math.floorDiv(entity.getBlockX(), Thermals.CELL_SIZE);
         int cellZ = Math.floorDiv(entity.getBlockZ(), Thermals.CELL_SIZE);

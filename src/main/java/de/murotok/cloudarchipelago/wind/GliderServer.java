@@ -10,17 +10,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 
 /**
- * Serverseite des Windsegels: kein Fallschaden beim Gleiten, Haltbarkeit und Fortschritt.
- * Die eigentliche Flugbewegung macht der Client (GliderClient), weil Spieler sich dort bewegen.
+ * Server side of the Wind Glider: no fall damage while gliding, durability and advancement.
+ * The actual flight movement is done by the client (GliderClient), because players move there.
  */
 public final class GliderServer {
 
-    /** Alle so viele Gleit-Ticks verliert das Segel 1 Haltbarkeit (20 = 1 pro Sekunde). */
+    /** The glider loses 1 durability every this many gliding ticks (20 = 1 per second). */
     private static final int TICKS_PER_DAMAGE = 20;
-    /** Nach so vielen Gleit-Ticks am Stück gibt es den Fortschritt (40 = 2 Sekunden). */
+    /** After this many gliding ticks in a row you get the advancement (40 = 2 seconds). */
     private static final int TICKS_FOR_ADVANCEMENT = 40;
 
-    /** Wie lange jeder Spieler schon ohne Bodenkontakt gleitet. */
+    /** How long each player has been gliding without touching the ground. */
     private static final Map<UUID, Integer> GLIDE_TICKS = new HashMap<>();
 
     public static void initialize() {
@@ -28,7 +28,7 @@ public final class GliderServer {
     }
 
     private static void tick(MinecraftServer server) {
-        // Ab und zu Spieler vergessen, die nicht mehr online sind
+        // Now and then forget players who are no longer online
         if (server.getTickCount() % 600 == 0) {
             GLIDE_TICKS.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
         }
@@ -39,9 +39,9 @@ public final class GliderServer {
             }
             if (!WindGlider.canGlide(player)) continue;
 
-            // fallDistance wächst nur, wenn man wirklich sinkt: Das ist unser "er gleitet gerade"
+            // fallDistance only grows when you're really sinking: that's our "currently gliding"
             if (player.fallDistance <= 0) continue;
-            player.resetFallDistance(); // Segel bremst den Fall, also kein Fallschaden
+            player.resetFallDistance(); // The glider slows the fall, so no fall damage
 
             int ticks = GLIDE_TICKS.merge(player.getUUID(), 1, Integer::sum);
             if (ticks == TICKS_FOR_ADVANCEMENT) {

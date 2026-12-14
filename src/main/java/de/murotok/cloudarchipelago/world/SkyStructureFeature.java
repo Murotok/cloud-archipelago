@@ -26,9 +26,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /**
- * Setzt eine Struktur (.nbt) auf, an oder unter die schwebenden Inseln.
+ * Places a structure (.nbt) on, at the edge of or under the floating islands.
  *
- * Alles wird in einer JSON-Datei unter worldgen/feature/ eingestellt, z. B.:
+ * Everything is configured in a JSON file under worldgen/feature/, e.g.:
  * <pre>
  * { "type": "cloud-archipelago:sky_structure",
  *   "name": "lighthouse",
@@ -39,13 +39,13 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * </pre>
  *
  * placement:
- *   surface  = auf flachem Inselboden (mit "sink" auch halb eingegraben, z. B. abgestürzte Luftschiffe)
- *   edge     = auf dem Inselboden direkt an der Kante (Leuchttürme)
- *   underside= hängt unter einer Insel (Abgrund-Zitadelle)
- *   floating = frei in der Luft zwischen den Inseln (Wracks)
+ *   surface  = on flat island ground (with "sink" also half buried, e.g. crashed airships)
+ *   edge     = on the island ground right at the edge (lighthouses)
+ *   underside= hangs below an island (Abyss Citadel)
+ *   floating = freely in the air between the islands (wrecks)
  *
- * Fehlende Baupläne werden einfach übersprungen. So kannst du z. B. "lighthouse_2"
- * schon eintragen und die Datei später nachliefern.
+ * Missing templates are simply skipped. This way you can already list e.g. "lighthouse_2"
+ * and add the file later.
  */
 public record SkyStructureFeature(
         String name,
@@ -77,7 +77,7 @@ public record SkyStructureFeature(
             Codec.FLOAT.optionalFieldOf("chance", 1.0F).forGetter(SkyStructureFeature::chance)
     ).apply(i, SkyStructureFeature::new));
 
-    /** Größer darf ein Bauplan im Grundriss nicht sein (Minecraft erlaubt nur 3x3 Chunks pro Feature). */
+    /** A template's footprint must not be larger than this (Minecraft only allows 3x3 chunks per feature). */
     public static final int MAX_FOOTPRINT = 44;
 
     @Override
@@ -126,7 +126,7 @@ public record SkyStructureFeature(
         };
     }
 
-    /** Wählt zufällig einen der vorhandenen Baupläne aus. */
+    /** Randomly picks one of the available templates. */
     private StructureTemplate pickTemplate(WorldGenLevel level, RandomSource random) {
         StructureTemplateManager manager = level.getLevel().getServer().getStructureTemplateManager();
         List<StructureTemplate> found = new ArrayList<>();
@@ -159,7 +159,7 @@ public record SkyStructureFeature(
             }
         }
         if (grounds.isEmpty()) return false;
-        if (!allowOverhang && grounds.size() < total) return false; // überall muss Insel drunter sein
+        if (!allowOverhang && grounds.size() < total) return false; // there must be island below everywhere
 
         int[] sorted = grounds.stream().mapToInt(Integer::intValue).sorted().toArray();
         if (sorted[sorted.length - 1] - sorted[0] > maxSlope) return false;
@@ -169,12 +169,12 @@ public record SkyStructureFeature(
         BlockPos pos = new BlockPos(cx - pivot.getX(), floorY, cz - pivot.getZ());
         BoundingBox placedBox = template.getBoundingBox(settings, pos);
 
-        // Platz frei räumen (Gras, Blätter, kleine Hügel) – nicht bei eingegrabenen Strukturen
+        // Clear the space (grass, leaves, small hills) - not for buried structures
         if (sink == 0) clearBox(level, placedBox);
 
         template.placeInWorld(level, pos, pos, settings, random, Block.UPDATE_CLIENTS);
 
-        // Fundament unter der untersten Schicht bis zum Boden
+        // Foundation below the lowest layer down to the ground
         foundation.ifPresent(block -> fillDown(level, placedBox, floorY, block, allowOverhang ? 3 : 12, random));
 
         SkyStructures.recordPlaced(name, chunkX, chunkZ, pos);
@@ -185,14 +185,14 @@ public record SkyStructureFeature(
 
     private boolean placeEdge(WorldGenLevel level, RandomSource random, StructureTemplate template,
                               StructurePlaceSettings settings, BlockPos pivot, int cx, int cz, int chunkX, int chunkZ) {
-        // Mehrere Stellen im Chunk ausprobieren, bis eine an einer Inselkante liegt
+        // Try several spots in the chunk until one lies at an island edge
         for (int attempt = 0; attempt < 12; attempt++) {
             int x = attempt == 0 ? cx : cx - 6 + random.nextInt(13);
             int z = attempt == 0 ? cz : cz - 6 + random.nextInt(13);
             if (groundTop(level, x, z) == Integer.MIN_VALUE) continue;
 
             BoundingBox box = template.getBoundingBox(settings, new BlockPos(x - pivot.getX(), 0, z - pivot.getZ()));
-            // Rand um die Struktur prüfen: ein Teil davon muss ins Leere gehen
+            // Check the ring around the structure: part of it must hang over empty air
             int supported = 0, total = 0;
             for (int bx = box.minX() - 4; bx <= box.maxX() + 4; bx += 2) {
                 for (int bz = box.minZ() - 4; bz <= box.maxZ() + 4; bz += 2) {
@@ -203,7 +203,7 @@ public record SkyStructureFeature(
             double fraction = (double) supported / total;
             if (fraction < 0.45 || fraction > 0.85) continue;
 
-            // Unter der Struktur selbst muss es fast überall Boden geben
+            // Below the structure itself there must be ground almost everywhere
             if (placeSurface(level, random, template, settings, pivot, x, z, true, chunkX, chunkZ)) return true;
         }
         return false;
@@ -226,18 +226,18 @@ public record SkyStructureFeature(
                 if (top - bottom >= 4) bottoms.add(bottom);
             }
         }
-        if (bottoms.size() < total * 0.75) return false; // nicht genug Insel darüber
+        if (bottoms.size() < total * 0.75) return false; // not enough island above
 
         int[] sorted = bottoms.stream().mapToInt(Integer::intValue).sorted().toArray();
         int attachY = sorted[sorted.length / 2];
         if (attachY < minY || attachY > maxY) return false;
 
         int sizeY = template.getSize().getY();
-        // Oberste Schicht 2 Blöcke in die Insel hinein, damit nichts schwebt
+        // Top layer 2 blocks into the island so nothing floats
         BlockPos pos = new BlockPos(cx - pivot.getX(), attachY - sizeY + 3, cz - pivot.getZ());
         BoundingBox placedBox = template.getBoundingBox(settings, pos);
 
-        // Unter der Struktur muss Luft sein (keine tiefere Insel im Weg)
+        // There must be air below the structure (no lower island in the way)
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int x = placedBox.minX(); x <= placedBox.maxX(); x += 3) {
             for (int z = placedBox.minZ(); z <= placedBox.maxZ(); z += 3) {
@@ -249,7 +249,7 @@ public record SkyStructureFeature(
 
         template.placeInWorld(level, pos, pos, settings, random, Block.UPDATE_CLIENTS);
 
-        // Lücken zwischen Strukturdach und Inselunterseite auffüllen
+        // Fill gaps between the structure roof and the island underside
         foundation.ifPresent(block -> fillUp(level, placedBox, block, random));
 
         SkyStructures.recordPlaced(name, chunkX, chunkZ, pos);
@@ -276,9 +276,9 @@ public record SkyStructureFeature(
         return false;
     }
 
-    // ===================================================================== Hilfen
+    // ===================================================================== Helpers
 
-    /** Oberster echter Bodenblock (ignoriert Bäume/Pflanzen), oder MIN_VALUE wenn die Säule leer ist. */
+    /** Topmost real ground block (ignores trees/plants), or MIN_VALUE if the column is empty. */
     static int groundTop(WorldGenLevel level, int x, int z) {
         int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
@@ -290,7 +290,7 @@ public record SkyStructureFeature(
         return Integer.MIN_VALUE;
     }
 
-    /** Unterster Block der Insel, auf der (x, top, z) liegt. */
+    /** Lowest block of the island that (x, top, z) lies on. */
     static int islandBottom(WorldGenLevel level, int x, int top, int z) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int y = top;
@@ -327,7 +327,7 @@ public record SkyStructureFeature(
         }
     }
 
-    /** Unter jeder Spalte, in der die Struktur unten einen Block hat, nach unten auffüllen. */
+    /** Fill downwards below every column where the structure has a block at the bottom. */
     private static void fillDown(WorldGenLevel level, BoundingBox box, int floorY, Block block, int maxDepth, RandomSource random) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int x = box.minX(); x <= box.maxX(); x++) {
@@ -341,14 +341,14 @@ public record SkyStructureFeature(
         }
     }
 
-    /** Über jeder Spalte, in der die Struktur oben einen Block hat, bis zur Insel hoch auffüllen. */
+    /** Fill upwards to the island above every column where the structure has a block at the top. */
     private static void fillUp(WorldGenLevel level, BoundingBox box, Block block, RandomSource random) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int topY = box.maxY();
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int z = box.minZ(); z <= box.maxZ(); z++) {
                 if (level.getBlockState(m.set(x, topY, z)).isAir()) continue;
-                // Gibt es in den nächsten 12 Blöcken darüber überhaupt Insel? Sonst keinen Pfeiler ins Leere bauen.
+                // Is there any island in the next 12 blocks above? Otherwise don't build a pillar into the void.
                 int ceiling = -1;
                 for (int y = topY + 1; y <= topY + 12; y++) {
                     if (!level.getBlockState(m.set(x, y, z)).isAir()) { ceiling = y; break; }

@@ -1,9 +1,9 @@
 package de.murotok.cloudarchipelago.world;
 
 /**
- * Teilt die Welt in Regionen von spacing x spacing Chunks.
- * Pro Region gibt es genau einen Kandidaten-Chunk, der nur vom Seed (und dem Salz) abhängt.
- * So finden Weltgenerierung und /cloudarchipelago locate immer dieselben Stellen.
+ * Divides the world into regions of spacing x spacing chunks.
+ * Each region has exactly one candidate chunk, which only depends on the seed (and the salt).
+ * This way world generation and /cloudarchipelago locate always find the same spots.
  */
 public record RegionGrid(int spacing, int separation, long salt) {
 
