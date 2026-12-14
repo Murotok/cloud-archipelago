@@ -42,6 +42,7 @@ public final class ModCreativeTab {
                 output.accept(ArchipelagoBlocks.CLOUDBERRIES);
                 output.accept(ModItems.CLOUDBERRY_PIE);
                 output.accept(ModItems.WIND_TEA);
+                output.accept(ModItems.CLOUDBERRY_JAM);
                 output.accept(ModEntities.SKY_RAY_SPAWN_EGG);
 
                 // Stone, Thermal Stone and Windwood (the list is filled automatically)

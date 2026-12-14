@@ -146,5 +146,7 @@
   "advancements.cloud-archipelago.feathered_friends.title": "Feathered Friends",
   "advancements.cloud-archipelago.feathered_friends.description": "Breed two Sky Rays with Cloudberries",
   "advancements.cloud-archipelago.gone_with_the_wind.title": "Gone with the Wind",
-  "advancements.cloud-archipelago.gone_with_the_wind.description": "Get blown away by an angry Sky Ray"
+  "advancements.cloud-archipelago.gone_with_the_wind.description": "Get blown away by an angry Sky Ray",
+  "item.cloud-archipelago.cloudberry_jam": "Cloudberry Jam",
+  "item.cloud-archipelago.cloudberry_jam.hint": "Sweet and healing"
 }

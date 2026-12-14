@@ -126,6 +126,19 @@ public final class ModItems {
                                             new MobEffectInstance(MobEffects.JUMP_BOOST, WIND_TEA_DURATION, 0))))
                                     .build()));
 
+    public static final int CLOUDBERRY_JAM_DURATION = 20 * 5;
+    public static final Item CLOUDBERRY_JAM = register("cloudberry_jam", Item::new,
+            new Item.Properties().stacksTo(16)
+                    .component(DataComponents.LORE, hint("cloudberry_jam"))
+                    .craftRemainder(Items.GLASS_BOTTLE)
+                    .usingConvertsTo(Items.GLASS_BOTTLE)
+                    .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).alwaysEdible().build(),
+                            Consumables.defaultDrink()
+                                    .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
+                                            new MobEffectInstance(MobEffects.REGENERATION, CLOUDBERRY_JAM_DURATION))))
+                                    .build()));
+
+
     /** Gray hint text below the name (key: item.cloud-archipelago.<name>.hint in the language file). */
     public static ItemLore hint(String name) {
         return new ItemLore(List.of(Component.translatable("item.cloud-archipelago." + name + ".hint")
