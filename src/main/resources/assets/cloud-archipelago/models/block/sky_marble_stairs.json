@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "cloud-archipelago:block/sky_marble",
+    "side": "cloud-archipelago:block/sky_marble",
+    "top": "cloud-archipelago:block/sky_marble"
+  }
+}

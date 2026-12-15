@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cloud-archipelago:sky_marble",
+  "result": {
+    "count": 1,
+    "id": "cloud-archipelago:framed_sky_marble"
+  }
+}

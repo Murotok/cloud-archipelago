@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cloud-archipelago:sky_marble_bricks",
+  "result": {
+    "id": "cloud-archipelago:sky_marble_brick_stairs"
+  }
+}

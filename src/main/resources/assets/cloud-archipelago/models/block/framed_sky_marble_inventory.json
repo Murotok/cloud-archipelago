@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "cloud-archipelago:block/framed_sky_marble_15"
+  }
+}

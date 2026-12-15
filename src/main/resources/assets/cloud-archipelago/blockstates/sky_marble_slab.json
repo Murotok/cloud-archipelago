@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "cloud-archipelago:block/sky_marble_slab"
+    },
+    "type=double": {
+      "model": "cloud-archipelago:block/sky_marble"
+    },
+    "type=top": {
+      "model": "cloud-archipelago:block/sky_marble_slab_top"
+    }
+  }
+}

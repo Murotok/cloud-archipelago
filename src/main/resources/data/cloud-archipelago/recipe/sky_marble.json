@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "cloud-archipelago:nimbus_stone",
+    "Q": "minecraft:quartz"
+  },
+  "pattern": [
+    "SSS",
+    "SQS",
+    "SSS"
+  ],
+  "result": {
+    "count": 8,
+    "id": "cloud-archipelago:sky_marble"
+  }
+}

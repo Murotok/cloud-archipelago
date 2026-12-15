@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_uv_locked_x",
+  "textures": {
+    "end": "cloud-archipelago:block/sky_marble_pillar_top",
+    "side": "cloud-archipelago:block/sky_marble_pillar"
+  }
+}

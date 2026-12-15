@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "cloud-archipelago:block/sky_marble_pillar_x"
+    },
+    "axis=y": {
+      "model": "cloud-archipelago:block/sky_marble_pillar_y"
+    },
+    "axis=z": {
+      "model": "cloud-archipelago:block/sky_marble_pillar_z"
+    }
+  }
+}

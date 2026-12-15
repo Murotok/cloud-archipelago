@@ -9,6 +9,9 @@
     "cloud-archipelago:storm_slate_brick_stairs",
     "cloud-archipelago:amber_limestone_stairs",
     "cloud-archipelago:polished_amber_limestone_stairs",
-    "cloud-archipelago:amber_limestone_brick_stairs"
+    "cloud-archipelago:amber_limestone_brick_stairs",
+    "cloud-archipelago:sky_marble_stairs",
+    "cloud-archipelago:polished_sky_marble_stairs",
+    "cloud-archipelago:sky_marble_brick_stairs"
   ]
 }

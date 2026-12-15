@@ -41,6 +41,20 @@
     "cloud-archipelago:amber_limestone_brick_wall",
     "cloud-archipelago:thermal_stone",
     "cloud-archipelago:gust_pad",
-    "cloud-archipelago:wind_vane"
+    "cloud-archipelago:wind_vane",
+    "cloud-archipelago:sky_marble",
+    "cloud-archipelago:sky_marble_stairs",
+    "cloud-archipelago:sky_marble_slab",
+    "cloud-archipelago:sky_marble_wall",
+    "cloud-archipelago:polished_sky_marble",
+    "cloud-archipelago:polished_sky_marble_stairs",
+    "cloud-archipelago:polished_sky_marble_slab",
+    "cloud-archipelago:polished_sky_marble_wall",
+    "cloud-archipelago:sky_marble_bricks",
+    "cloud-archipelago:sky_marble_brick_stairs",
+    "cloud-archipelago:sky_marble_brick_slab",
+    "cloud-archipelago:sky_marble_brick_wall",
+    "cloud-archipelago:sky_marble_pillar",
+    "cloud-archipelago:framed_sky_marble"
   ]
 }
