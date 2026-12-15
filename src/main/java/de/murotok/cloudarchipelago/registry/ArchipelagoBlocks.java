@@ -92,6 +92,11 @@ public final class ArchipelagoBlocks {
             WeightedList.of(),                // trees with a bee nest (none)
             WINDWOOD_TREE);
 
+
+    public static final Block WIND_FEATHER_BLOCK = register("wind_feather_block", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()).mapColor(MapColor.SNOW));
+
+
     public static final Block WINDWOOD_LOG = register("windwood_log", RotatedPillarBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_LOG).mapColor(MapColor.QUARTZ));
     public static final Block WINDWOOD_WOOD = register("windwood_wood", RotatedPillarBlock::new,

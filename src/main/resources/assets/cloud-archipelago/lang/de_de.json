@@ -99,5 +99,6 @@
   "entity.cloud-archipelago.sky_ray": "Wolkenrochen",
   "item.cloud-archipelago.sky_ray_spawn_egg": "Wolkenrochen Spawn-Ei",
   "item.cloud-archipelago.cloudberry_jam" : "Wolkenbeeren Marmelade",
-  "item.cloud-archipelago.cloudberry_jam.hint": "Süß und Heilend"
+  "item.cloud-archipelago.cloudberry_jam.hint": "Süß und Heilend",
+  "block.cloud-archipelago.wind_feather_block": "Windfeder Block"
 }
