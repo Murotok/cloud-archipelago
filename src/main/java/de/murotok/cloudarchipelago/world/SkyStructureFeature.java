@@ -1,12 +1,14 @@
 package de.murotok.cloudarchipelago.world;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import de.murotok.cloudarchipelago.CloudArchipelago;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import de.murotok.cloudarchipelago.CloudArchipelago;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;

@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "tamed": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "cloud-archipelago:sky_ray"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "cloud-archipelago:cloudberry_jam"
+    },
+    "title": {
+      "translate": "advancements.cloud-archipelago.jam_session.title"
+    },
+    "description": {
+      "translate": "advancements.cloud-archipelago.jam_session.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "tamed"
+    ]
+  ],
+  "parent": "cloud-archipelago:manta_watcher"
+}

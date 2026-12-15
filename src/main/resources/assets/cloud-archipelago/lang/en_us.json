@@ -149,5 +149,7 @@
   "advancements.cloud-archipelago.gone_with_the_wind.description": "Get blown away by an angry Sky Ray",
   "item.cloud-archipelago.cloudberry_jam": "Cloudberry Jam",
   "item.cloud-archipelago.cloudberry_jam.hint": "Sweet and healing",
-  "block.cloud-archipelago.wind_feather_block": "Wind Feather Block"
+  "block.cloud-archipelago.wind_feather_block": "Wind Feather Block",
+  "advancements.cloud-archipelago.jam_session.title": "Jam Session",
+  "advancements.cloud-archipelago.jam_session.description": "Tame a Sky Ray with Cloudberry Jam"
 }

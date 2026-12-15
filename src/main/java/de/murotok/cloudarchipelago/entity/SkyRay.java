@@ -1,5 +1,14 @@
 package de.murotok.cloudarchipelago.entity;
 
+import com.geckolib.animatable.GeoEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.animation.object.PlayState;
+import com.geckolib.animation.state.AnimationTest;
+import com.geckolib.util.GeckoLibUtil;
+
 import de.murotok.cloudarchipelago.advancement.ModAdvancements;
 import de.murotok.cloudarchipelago.registry.ArchipelagoBlocks;
 import de.murotok.cloudarchipelago.registry.ModEntities;
@@ -18,16 +27,19 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
+import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
@@ -45,21 +57,13 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import com.geckolib.animatable.GeoEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.animation.object.PlayState;
-import com.geckolib.animation.state.AnimationTest;
-import com.geckolib.util.GeckoLibUtil;
 
 /**
  * Sky Ray: a large, peaceful ray that glides through the air of the Archipelago,
  * circles in thermals, sheds Wind Feathers and is bred with Cloudberries.
  * Like an iron golem: whoever attacks it is chased and fought with gusts.
  */
-public class SkyRay extends Animal implements GeoEntity {
+public class SkyRay extends TamableAnimal implements GeoEntity {
 
     // ---- Values ----
     public static final double MAX_HEALTH = 20.0;
@@ -149,12 +153,37 @@ public class SkyRay extends Animal implements GeoEntity {
     }
 
     // ---------------------------------------------------------------- AI
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        if (!isTame() && stack.is(ModItems.CLOUDBERRY_JAM)) {
+            if (!level().isClientSide()) {
+                stack.consume(1, player);
+                if (random.nextInt(3) == 0) {
+                    tame(player);
+                    level().broadcastEntityEvent(this, (byte) 7);
+                } else {
+                    level().broadcastEntityEvent(this, (byte) 6);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+
+        return super.mobInteract(player, hand);
+    }
+
+    @Override
+protected boolean canFlyToOwner() {
+    return true;
+}
 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new SkyRayGoals.RetaliateGoal(this));
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.0, this::isFood, false));
+        this.goalSelector.addGoal(4, new SkyRayGoals.FollowOwnerGlideGoal(this));
         this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
         this.goalSelector.addGoal(5, new SkyRayGoals.RestGoal(this));
         this.goalSelector.addGoal(6, new SkyRayGoals.RideThermalGoal(this));

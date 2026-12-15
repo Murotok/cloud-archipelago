@@ -272,5 +272,64 @@ final class SkyRayGoals {
         }
     }
 
+        // ---------------------------------------------------------------- Following the owner
+
+    /** Tamed rays circle above their owner, because a glider can't hover in place. */
+    static final class FollowOwnerGlideGoal extends Goal {
+        /** Circle this far around the owner. */
+        private static final double CIRCLE_RADIUS = 6.0;
+        /** ... this high above the owner's head. */
+        private static final double HEIGHT_ABOVE = 4.0;
+        /** Farther away than this: teleport to the owner. */
+        private static final double TELEPORT_DISTANCE = 48.0;
+
+        private final SkyRay ray;
+        private double angle;
+
+        FollowOwnerGlideGoal(SkyRay ray) {
+            this.ray = ray;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity owner = ray.getOwner();
+            return ray.isTame() && owner != null && owner.isAlive() && !owner.isSpectator();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return canUse();
+        }
+
+        @Override
+        public void start() {
+            LivingEntity owner = ray.getOwner();
+            angle = Math.atan2(ray.getZ() - owner.getZ(), ray.getX() - owner.getX());
+        }
+
+        @Override
+        public void tick() {
+            LivingEntity owner = ray.getOwner();
+            double distance = ray.distanceTo(owner);
+
+            // Too far away: appear above the owner
+            if (distance > TELEPORT_DISTANCE) {
+                ray.teleportTo(owner.getX(), owner.getY() + HEIGHT_ABOVE, owner.getZ());
+                ray.getNavigation().stop();
+                return;
+            }
+
+            // Aim at a point that keeps moving around the owner: from far away this means
+            // "fly to the owner", close by it turns into a circle
+            angle += 0.05;
+            double x = owner.getX() + Math.cos(angle) * CIRCLE_RADIUS;
+            double z = owner.getZ() + Math.sin(angle) * CIRCLE_RADIUS;
+            double y = owner.getY() + HEIGHT_ABOVE;
+            double speed = distance > 16 ? 1.4 : 1.0;
+            ray.getMoveControl().setWantedPosition(x, y, z, speed);
+        }
+    }
+
     private SkyRayGoals() {}
 }
