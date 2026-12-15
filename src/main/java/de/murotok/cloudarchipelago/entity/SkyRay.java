@@ -14,6 +14,7 @@ import de.murotok.cloudarchipelago.registry.ArchipelagoBlocks;
 import de.murotok.cloudarchipelago.registry.ModEntities;
 import de.murotok.cloudarchipelago.registry.ModItems;
 import de.murotok.cloudarchipelago.wind.Abyss;
+import de.murotok.cloudarchipelago.wind.Thermals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
@@ -33,13 +34,13 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
-import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
@@ -59,7 +60,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Sky Ray: a large, peaceful ray that glides through the air of the Archipelago,
+ * Sky Ray: a large, peaceful ray that glides through the air of the
+ * Archipelago,
  * circles in thermals, sheds Wind Feathers and is bred with Cloudberries.
  * Like an iron golem: whoever attacks it is chased and fought with gusts.
  */
@@ -68,14 +70,18 @@ public class SkyRay extends TamableAnimal implements GeoEntity {
     // ---- Values ----
     public static final double MAX_HEALTH = 20.0;
     public static final double FLYING_SPEED = 0.35;
+        /** Acceleration with a rider. Top speed is about 11x this (0.08 = ~0.9 blocks per tick, like a slow elytra). */
+    private static final float RIDDEN_SPEED = 0.08F;
     /** Gust knockback: this strong backwards and upwards. */
     private static final double GUST_PUSH = 1.6;
     private static final double GUST_LIFT = 0.5;
-    /** Only targets closer than this get hit by the gust (plus half the body width). */
+    /**
+     * Only targets closer than this get hit by the gust (plus half the body width).
+     */
     public static final double GUST_RANGE = 3.5;
     /** Gust damage (4 = 2 hearts). */
     public static final double GUST_DAMAGE = 4.0;
-    private static final int GUST_COOLDOWN = 40;       // 2 seconds
+    private static final int GUST_COOLDOWN = 40; // 2 seconds
     /** Every 10 to 20 minutes it sheds a Wind Feather by itself. */
     private static final int MIN_FEATHER_TICKS = 12000;
     private static final int MAX_FEATHER_TICKS = 24000;
@@ -90,10 +96,16 @@ public class SkyRay extends TamableAnimal implements GeoEntity {
     private static final RawAnimation GUST = RawAnimation.begin().thenPlay("animation.sky_ray.gust");
     private static final RawAnimation HURT = RawAnimation.begin().thenPlay("animation.sky_ray.hurt");
 
+    /** How strongly thermals lift a ridden ray per tick (the elytra uses 0.10). */
+    private static final double RIDDEN_THERMAL_LIFT = 0.06;
+    /** Maximum climb speed in a thermal with a rider. */
+    private static final double RIDDEN_MAX_RISE = 0.8;
+
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     // ---- Synced states (for the animations on the client) ----
-    private static final EntityDataAccessor<Byte> DATA_FLAGS = SynchedEntityData.defineId(SkyRay.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Byte> DATA_FLAGS = SynchedEntityData.defineId(SkyRay.class,
+            EntityDataSerializers.BYTE);
     private static final int FLAG_RESTING = 1;
     private static final int FLAG_SOARING = 2;
 
@@ -121,8 +133,9 @@ public class SkyRay extends TamableAnimal implements GeoEntity {
 
     /** Spawn rule: only under the open sky and not in the abyss. */
     public static boolean checkSkyRaySpawnRules(EntityType<SkyRay> type, LevelAccessor level, EntitySpawnReason reason,
-                                                BlockPos pos, RandomSource random) {
-        if (pos.getY() <= Abyss.ABYSS_Y) return false;
+            BlockPos pos, RandomSource random) {
+        if (pos.getY() <= Abyss.ABYSS_Y)
+            return false;
         return level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) <= pos.getY();
     }
 
@@ -141,10 +154,17 @@ public class SkyRay extends TamableAnimal implements GeoEntity {
         this.entityData.set(DATA_FLAGS, (byte) (on ? b | flag : b & ~flag));
     }
 
-    public boolean isResting() { return getFlag(FLAG_RESTING); }
-    public boolean isSoaring() { return getFlag(FLAG_SOARING); }
+    public boolean isResting() {
+        return getFlag(FLAG_RESTING);
+    }
 
-    void setSoaring(boolean soaring) { setFlag(FLAG_SOARING, soaring); }
+    public boolean isSoaring() {
+        return getFlag(FLAG_SOARING);
+    }
+
+    void setSoaring(boolean soaring) {
+        setFlag(FLAG_SOARING, soaring);
+    }
 
     void setResting(boolean resting) {
         setFlag(FLAG_RESTING, resting);
@@ -170,13 +190,28 @@ public class SkyRay extends TamableAnimal implements GeoEntity {
             return InteractionResult.SUCCESS;
         }
 
+        if (isSaddled() && !isVehicle() && !isFood(stack) && !player.isSecondaryUseActive() && isOwnedBy(player)) {
+            if (!level().isClientSide()) {
+                player.startRiding(this);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         return super.mobInteract(player, hand);
     }
 
     @Override
-protected boolean canFlyToOwner() {
-    return true;
-}
+    protected boolean canFlyToOwner() {
+        return true;
+    }
+
+    @Override
+    public LivingEntity getControllingPassenger() {
+        if (isSaddled() && getFirstPassenger() instanceof Player player) {
+            return player;
+        }
+        return super.getControllingPassenger();
+    }
 
     @Override
     protected void registerGoals() {
@@ -201,12 +236,58 @@ protected boolean canFlyToOwner() {
         return navigation;
     }
 
-    boolean canGust() { return gustCooldown == 0; }
+    boolean canGust() {
+        return gustCooldown == 0;
+    }
+
+        // ---------------------------------------------------------------- Riding
+
+    @Override
+    protected void tickRidden(Player player, Vec3 input) {
+        super.tickRidden(player, input);
+        // Turn smoothly towards where the rider looks
+        float yaw = Mth.rotLerp(0.15F, getYRot(), player.getYRot());
+        setRot(yaw, player.getXRot() * 0.5F);
+        this.yRotO = this.yBodyRot = this.yHeadRot = yaw;
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player player, Vec3 input) {
+        float forward = Math.max(player.zza, 0.0F); // no flying backwards
+        double up = 0.0;
+        if (forward > 0) {
+            float pitch = player.getXRot() * Mth.DEG_TO_RAD;
+            up = -Mth.sin(pitch) * forward;   // look up = climb, look down = dive
+            forward *= Mth.cos(pitch);
+        }
+        if (player.isJumping()) up += 0.5;  // space bar: climb
+        return new Vec3(0.0, up, forward);
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player player) {
+        return RIDDEN_SPEED;
+    }
 
     // ---------------------------------------------------------------- Movement
 
     @Override
     public void travel(Vec3 input) {
+        // With a rider: fly where the rider steers
+        // With a rider: fly where the rider steers
+        if (getControllingPassenger() instanceof Player) {
+            // Thermals carry the ray and its rider upwards
+            double lift = Thermals.liftAt(level(), getX(), getY(), getZ());
+            if (lift > 0) {
+                Vec3 motion = getDeltaMovement();
+                double newY = Math.min(motion.y + RIDDEN_THERMAL_LIFT * lift, RIDDEN_MAX_RISE);
+                setDeltaMovement(motion.x, newY, motion.z);
+            }
+            travelFlying(input, getSpeed());
+            this.calculateEntityAnimation(false);
+            return;
+        }
+
         if (isResting() || !this.isNoGravity()) {
             super.travel(input);
             return;
@@ -233,7 +314,8 @@ protected boolean canFlyToOwner() {
     public void aiStep() {
         super.aiStep();
         if (this.level() instanceof ServerLevel serverLevel && this.isAlive()) {
-            if (gustCooldown > 0) gustCooldown--;
+            if (gustCooldown > 0)
+                gustCooldown--;
             // Advancement "Manta Watcher": nearby players have seen a ray
             if (this.tickCount % 40 == 0) {
                 for (ServerPlayer player : serverLevel.players()) {
@@ -261,7 +343,8 @@ protected boolean canFlyToOwner() {
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         boolean hurt = super.hurtServer(level, source, amount);
         if (hurt) {
-            if (isResting()) setResting(false);
+            if (isResting())
+                setResting(false);
             triggerAnim("action", "hurt");
         }
         return hurt;
@@ -273,7 +356,8 @@ protected boolean canFlyToOwner() {
         Vec3 away = target.position().subtract(this.position()).multiply(1, 0, 1);
         away = away.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : away.normalize();
 
-        target.hurtServer(level, this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+        target.hurtServer(level, this.damageSources().mobAttack(this),
+                (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
         Vec3 push = away.scale(GUST_PUSH).add(0, GUST_LIFT, 0);
         target.setDeltaMovement(target.getDeltaMovement().add(push));
         target.resetFallDistance();
@@ -293,7 +377,8 @@ protected boolean canFlyToOwner() {
         level.sendParticles(ParticleTypes.GUST_EMITTER_SMALL, mid.x, mid.y + 0.5, mid.z, 1, 0, 0, 0, 0);
     }
 
-    // ---------------------------------------------------------------- Animations (GeckoLib)
+    // ---------------------------------------------------------------- Animations
+    // (GeckoLib)
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
@@ -309,18 +394,24 @@ protected boolean canFlyToOwner() {
 
     private static PlayState movementState(AnimationTest<SkyRay> test) {
         SkyRay ray = test.animatable();
-        if (ray.isResting()) return test.setAndContinue(REST);
-        if (ray.isSoaring()) return test.setAndContinue(SOAR);
-        if (ray.getDeltaMovement().y > 0.04) return test.setAndContinue(FLAP);
+        if (ray.isResting())
+            return test.setAndContinue(REST);
+        if (ray.isSoaring())
+            return test.setAndContinue(SOAR);
+        if (ray.getDeltaMovement().y > 0.04)
+            return test.setAndContinue(FLAP);
         return test.setAndContinue(GLIDE);
     }
 
     private static PlayState bankState(AnimationTest<SkyRay> test) {
         SkyRay ray = test.animatable();
-        if (ray.isResting()) return PlayState.STOP;
+        if (ray.isResting())
+            return PlayState.STOP;
         float bank = ray.getBank();
-        if (bank > 0.25F) return test.setAndContinue(BANK_RIGHT);
-        if (bank < -0.25F) return test.setAndContinue(BANK_LEFT);
+        if (bank > 0.25F)
+            return test.setAndContinue(BANK_RIGHT);
+        if (bank < -0.25F)
+            return test.setAndContinue(BANK_LEFT);
         return PlayState.STOP;
     }
 
@@ -341,6 +432,13 @@ protected boolean canFlyToOwner() {
         return ModEntities.SKY_RAY.create(level, EntitySpawnReason.BREEDING);
     }
 
+    @Override
+    public boolean canUseSlot(EquipmentSlot slot) {
+        if (slot == EquipmentSlot.SADDLE) {
+            return isAlive() && !isBaby() && isTame();
+        }
+        return super.canUseSlot(slot);
+    }
     // ---------------------------------------------------------------- Saving
 
     @Override
@@ -360,26 +458,40 @@ protected boolean canFlyToOwner() {
     // ---------------------------------------------------------------- Sounds
 
     @Override
-    protected SoundEvent getAmbientSound() { return SoundEvents.PHANTOM_FLAP; }
+    protected SoundEvent getAmbientSound() {
+        return SoundEvents.PHANTOM_FLAP;
+    }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.DOLPHIN_HURT; }
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.DOLPHIN_HURT;
+    }
 
     @Override
-    protected SoundEvent getDeathSound() { return SoundEvents.PHANTOM_DEATH; }
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.PHANTOM_DEATH;
+    }
 
     @Override
-    protected float getSoundVolume() { return 0.5F; }
+    protected float getSoundVolume() {
+        return 0.5F;
+    }
 
     @Override
-    public int getAmbientSoundInterval() { return 160; }
+    public int getAmbientSoundInterval() {
+        return 160;
+    }
 
     @Override
-    public float getVoicePitch() { return super.getVoicePitch() * 0.7F; }
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.7F;
+    }
 
     // ---------------------------------------------------------------- Misc
 
-    public boolean isFlying() { return !this.onGround(); }
+    public boolean isFlying() {
+        return !this.onGround();
+    }
 
     /** For the animation: how hard it is currently banking (-1 left to 1 right). */
     public float getBank() {

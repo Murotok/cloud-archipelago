@@ -112,7 +112,7 @@ final class SkyRayGoals {
 
         @Override
         public boolean canUse() {
-            if (!ray.level().isDarkOutside() || ray.getTarget() != null || ray.isInLove()) return false;
+            if (!ray.level().isDarkOutside() || ray.getTarget() != null || ray.isInLove() || ray.isVehicle()) return false;
             if (ray.getRandom().nextInt(600) != 0) return false;
             int ground = groundAt(ray.level(), ray.getX(), ray.getZ());
             if (ground == Integer.MIN_VALUE || ground <= Abyss.ABYSS_Y || ray.getY() - ground > 48) return false;

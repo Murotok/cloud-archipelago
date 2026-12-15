@@ -14,6 +14,7 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 
 /** The creatures of the Archipelago. */
 public final class ModEntities {
@@ -27,6 +28,7 @@ public final class ModEntities {
                     .sized(3.0F, 0.7F)
                     .eyeHeight(0.35F)
                     .clientTrackingRange(10)
+                    .passengerAttachments(new Vec3(0.0, 0.4, -0.1))
                     .build(SKY_RAY_KEY));
 
     public static final ResourceKey<Item> SKY_RAY_SPAWN_EGG_KEY =
