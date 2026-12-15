@@ -5,6 +5,7 @@ import de.murotok.cloudarchipelago.block.CloudBlock;
 import de.murotok.cloudarchipelago.block.CloudberryBushBlock;
 import de.murotok.cloudarchipelago.block.GustPadBlock;
 import de.murotok.cloudarchipelago.block.ThermalStoneBlock;
+import de.murotok.cloudarchipelago.block.WindFeatherBlock;
 import de.murotok.cloudarchipelago.block.WindVaneBlock;
 import java.util.ArrayList;
 import java.util.List;
@@ -93,7 +94,7 @@ public final class ArchipelagoBlocks {
             WINDWOOD_TREE);
 
 
-    public static final Block WIND_FEATHER_BLOCK = register("wind_feather_block", Block::new,
+    public static final Block WIND_FEATHER_BLOCK = register("wind_feather_block", WindFeatherBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()).mapColor(MapColor.SNOW));
 
 
