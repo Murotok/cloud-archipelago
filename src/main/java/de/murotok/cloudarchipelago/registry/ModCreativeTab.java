@@ -11,11 +11,11 @@ import net.minecraft.world.item.ItemStack;
 
 public final class ModCreativeTab {
 
-    public static final ResourceKey<CreativeModeTab> KEY =
-            ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), CloudArchipelago.id("main"));
+    public static final ResourceKey<CreativeModeTab> KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(),
+            CloudArchipelago.id("main"));
 
     public static final CreativeModeTab TAB = FabricCreativeModeTab.builder()
-            .icon(() -> new ItemStack(ModItems.WIND_FEATHER))       // Tab icon
+            .icon(() -> new ItemStack(ModItems.WIND_FEATHER)) // Tab icon
             .title(Component.translatable("itemGroup.cloud-archipelago"))
             .displayItems((params, output) -> {
                 // Everything that should appear in your tab. Add new items here!
@@ -44,6 +44,10 @@ public final class ModCreativeTab {
                 output.accept(ModItems.WIND_TEA);
                 output.accept(ModItems.CLOUDBERRY_JAM);
                 output.accept(ModEntities.SKY_RAY_SPAWN_EGG);
+                output.accept(ModItems.ANCIENT_FRAGMENT);
+                output.accept(ModItems.CELESTIAL_UPGRADE_TEMPLATE);
+                output.accept(ModItems.CELESTIAL_SWORD);
+                output.accept(ModItems.STAFF_OF_AEOLUS);
 
                 // Stone, Thermal Stone and Windwood (the list is filled automatically)
                 ArchipelagoBlocks.CREATIVE_ORDER.forEach(output::accept);

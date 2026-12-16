@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
 import de.murotok.cloudarchipelago.command.ModCommands;
+import de.murotok.cloudarchipelago.item.CelestialSwordItem;
 import de.murotok.cloudarchipelago.loot.ModLoot;
 import de.murotok.cloudarchipelago.registry.ArchipelagoBlocks;
 import de.murotok.cloudarchipelago.registry.ModBlocks;
@@ -14,6 +15,7 @@ import de.murotok.cloudarchipelago.registry.ModItems;
 import de.murotok.cloudarchipelago.world.ModFeatures;
 import de.murotok.cloudarchipelago.wind.Abyss;
 import de.murotok.cloudarchipelago.wind.GliderServer;
+import de.murotok.cloudarchipelago.wind.Updrafts;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,6 +39,8 @@ public class CloudArchipelago implements ModInitializer {
 		ModCommands.initialize();
 		Abyss.initialize();
 		GliderServer.initialize();
+		Updrafts.initialize();
+		CelestialSwordItem.initialize();
 		LOGGER.info("The clouds are calling!");
 	}
 

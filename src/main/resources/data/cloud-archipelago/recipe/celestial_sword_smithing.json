@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "cloud-archipelago:celestial_upgrade_template",
+  "base": "cloud-archipelago:zephyr_sword",
+  "addition": "cloud-archipelago:ancient_fragment",
+  "result": {
+    "id": "cloud-archipelago:celestial_sword"
+  }
+}

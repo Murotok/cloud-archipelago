@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cloud-archipelago:sky_roof_tiles",
+  "result": {
+    "id": "cloud-archipelago:sky_roof_steep",
+    "count": 2
+  }
+}

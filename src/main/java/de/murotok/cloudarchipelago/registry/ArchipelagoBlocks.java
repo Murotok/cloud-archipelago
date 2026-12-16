@@ -55,6 +55,8 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesProvider;
 import net.minecraft.world.level.material.MapColor;
+import de.murotok.cloudarchipelago.block.RoofBlock;
+import de.murotok.cloudarchipelago.block.RoofRidgeBlock;
 
 /**
  * Building blocks of the Archipelago: three stone types, Thermal Stone and
@@ -77,12 +79,49 @@ public final class ArchipelagoBlocks {
                         MapColor.COLOR_BLUE);
         public static final StoneFamily AMBER_LIMESTONE = new StoneFamily("amber_limestone", Blocks.TUFF,
                         MapColor.COLOR_ORANGE);
-        public static final StoneFamily SKY_MARBLE =new StoneFamily("sky_marble", Blocks.CALCITE, MapColor.QUARTZ);
+        public static final StoneFamily SKY_MARBLE = new StoneFamily("sky_marble", Blocks.CALCITE, MapColor.QUARTZ);
         public static final Block SKY_MARBLE_PILLAR = register("sky_marble_pillar", RotatedPillarBlock::new,
                         BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_PILLAR).mapColor(MapColor.QUARTZ));
-        // Framed Sky Marble: the frame disappears where the same block touches it (connected textures)
+        // Framed Sky Marble: the frame disappears where the same block touches it
+        // (connected textures)
         public static final Block FRAMED_SKY_MARBLE = register("framed_sky_marble", ConnectedBlock::new,
-                BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.QUARTZ));
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.QUARTZ));
+
+        public static final Block GILDED_SKY_MARBLE = register("gilded_sky_marble", Block::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.GOLD));
+
+        // ---------------------------------------------------------------- Roofs
+        public static final Block SKY_ROOF_TILES = register("sky_roof_tiles", Block::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE));
+        public static final Block SKY_ROOF = register("sky_roof",
+                        p -> new RoofBlock(SKY_ROOF_TILES.defaultBlockState(), RoofBlock.Profile.NORMAL, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE)
+                                        .noOcclusion());
+        public static final Block SKY_ROOF_LOW = register("sky_roof_low",
+                        p -> new RoofBlock(SKY_ROOF_TILES.defaultBlockState(), RoofBlock.Profile.LOW, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE)
+                                        .noOcclusion());
+        public static final Block SKY_ROOF_LOW_UPPER = register("sky_roof_low_upper",
+                        p -> new RoofBlock(SKY_ROOF_TILES.defaultBlockState(), RoofBlock.Profile.LOW_UPPER, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE)
+                                        .noOcclusion());
+        public static final Block SKY_ROOF_STEEP = register("sky_roof_steep",
+                        p -> new RoofBlock(SKY_ROOF_TILES.defaultBlockState(), RoofBlock.Profile.STEEP, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE)
+                                        .noOcclusion());
+        public static final Block SKY_ROOF_STEEP_UPPER = register("sky_roof_steep_upper",
+                        p -> new RoofBlock(SKY_ROOF_TILES.defaultBlockState(), RoofBlock.Profile.STEEP_UPPER, p),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE)
+                                        .noOcclusion());                 
+        public static final Block SKY_ROOF_RIDGE = register("sky_roof_ridge", RoofRidgeBlock::new,
+                BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE).noOcclusion());
+        public static final Block SKY_ROOF_LOW_RIDGE = register("sky_roof_low_ridge",
+                        p -> new RoofRidgeBlock(p, 4),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE).noOcclusion());
+        public static final Block SKY_ROOF_STEEP_RIDGE = register("sky_roof_steep_ridge",
+                        p -> new RoofRidgeBlock(p, 16),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BLUE).noOcclusion());                       
+
 
         /** Glowing stone; updrafts rise above it. */
         public static final Block THERMAL_STONE = register("thermal_stone", ThermalStoneBlock::new,

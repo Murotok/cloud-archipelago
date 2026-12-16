@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "M": "cloud-archipelago:polished_sky_marble",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "MMM",
+    "MGM",
+    "MMM"
+  ],
+  "result": {
+    "count": 8,
+    "id": "cloud-archipelago:gilded_sky_marble"
+  }
+}

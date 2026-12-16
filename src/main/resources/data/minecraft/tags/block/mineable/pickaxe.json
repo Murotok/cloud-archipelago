@@ -55,6 +55,16 @@
     "cloud-archipelago:sky_marble_brick_slab",
     "cloud-archipelago:sky_marble_brick_wall",
     "cloud-archipelago:sky_marble_pillar",
-    "cloud-archipelago:framed_sky_marble"
+    "cloud-archipelago:framed_sky_marble",
+    "cloud-archipelago:sky_roof_tiles",
+    "cloud-archipelago:sky_roof",
+    "cloud-archipelago:sky_roof_low",
+    "cloud-archipelago:sky_roof_low_upper",
+    "cloud-archipelago:sky_roof_steep",
+    "cloud-archipelago:sky_roof_steep_upper",
+    "cloud-archipelago:sky_roof_ridge",
+    "cloud-archipelago:gilded_sky_marble",
+    "cloud-archipelago:sky_roof_low_ridge",
+    "cloud-archipelago:sky_roof_steep_ridge"
   ]
 }

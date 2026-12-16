@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "cloud-archipelago:ancient_fragment",
+    "T": "cloud-archipelago:celestial_upgrade_template",
+    "N": "cloud-archipelago:nimbus_stone"
+  },
+  "pattern": [
+    "FTF",
+    "FNF",
+    "FFF"
+  ],
+  "result": {
+    "count": 2,
+    "id": "cloud-archipelago:celestial_upgrade_template"
+  }
+}

@@ -12,6 +12,7 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 
 /** The values for Zephyr tools and armor. A bit better than iron, weaker than diamond. */
@@ -54,5 +55,20 @@ public final class ZephyrMaterials {
             0.0F,                        // knockback resistance
             REPAIRS_ZEPHYR,
             EQUIPMENT_ASSET
+    );
+
+    // ---------- Celestial tier (Zephyr gear upgraded with Ancient Fragments) ----------
+
+    // What repairs Celestial gear on the anvil (Ancient Fragment)
+    public static final TagKey<Item> REPAIRS_CELESTIAL =
+            TagKey.create(Registries.ITEM, CloudArchipelago.id("repairs_celestial"));
+
+    public static final ToolMaterial CELESTIAL_TOOL = new ToolMaterial(
+            BlockTags.INCORRECT_FOR_DIAMOND_TOOL,
+            1800,   // durability (diamond 1561, netherite 2031)
+            8.5F,   // mining speed (diamond 8, netherite 9)
+            3.5F,   // bonus damage (diamond 3, netherite 4)
+            20,     // enchantability
+            REPAIRS_CELESTIAL
     );
 }

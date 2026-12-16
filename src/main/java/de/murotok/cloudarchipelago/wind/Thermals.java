@@ -98,7 +98,8 @@ public final class Thermals {
 
     /** How strong is the lift at this position? 0 = none. */
     public static double liftAt(Level level, double x, double y, double z) {
-        return Math.max(gridLiftAt(level, x, y, z), ventLiftAt(level, x, y, z));
+        return Math.max(Math.max(gridLiftAt(level, x, y, z), ventLiftAt(level, x, y, z)),
+                Updrafts.liftAt(level, x, y, z)); // + updrafts from the Staff of Aeolus
     }
 
     // ---- Columns above Thermal Stone ----

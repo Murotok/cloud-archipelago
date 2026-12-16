@@ -1,0 +1,185 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_center"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_arm"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "cloud-archipelago:block/roof/sky_roof_low_ridge_hip",
+        "y": 180
+      }
+    }
+  ]
+}
